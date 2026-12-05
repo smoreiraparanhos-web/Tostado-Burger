@@ -2,7 +2,7 @@
 // Fica só na memória desta página: não usa cookie nem banco, e nada é enviado ao site.
 // O preço vem do texto do próprio botão do cardápio, a única fonte dos preços.
 
-import { linkWhatsApp, mensagemPedido, reais } from './whatsapp.js?v=1';
+import { linkWhatsApp, mensagemPedido, reais } from './whatsapp.js?v=2';
 
 const $ = (id) => document.getElementById(id);
 // "R$ 49" → 49 · "R$ 7,50" → 7.5

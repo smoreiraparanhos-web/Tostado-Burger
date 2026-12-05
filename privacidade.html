@@ -2,19 +2,26 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <!-- CSP: só recursos do próprio site. Ao mudar o script pequeno abaixo, gere o novo sha256 (LEIA-ME). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-5bQyKfRGejrFDYdUE4cIVnwUvpP7eEXoW67so6WFe2g='; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Privacidade | Tostado Burger (demonstração)</title>
-  <meta name="description" content="Como o site da Tostado Burger trata seus dados: nada é guardado no site; o pedido vai direto para o WhatsApp.">
+  <meta name="description" content="Hamburgueria fictícia de demonstração: smash burger prensado na chapa, batata rústica e milk-shake. Monte o pedido no cardápio e envie pelo WhatsApp.">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#f4b41a">
+  <meta name="theme-color" content="#fbf4e6">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=1">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/fraunces.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/outfit.woff2" crossorigin>
+  <!-- ?v=: aumente o número sempre que mudar o CSS ou o JS (e nos imports de js/main.js) -->
+  <link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
   <header class="topo">
-    <a class="marca" href="./"><span class="marca-selo" aria-hidden="true">T</span><span class="marca-nome">Tostado <em>Burger</em></span></a>
+    <a class="marca" href="./" aria-label="Tostado Burger, voltar ao início"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+<circle cx="24" cy="24" r="24" fill="#2a1d15"/>
+<path d="M11 21a13 9 0 0 1 26 0Z" fill="#f1a33a"/><circle cx="19" cy="15.5" r="1" fill="#2a1d15"/><circle cx="25" cy="13.5" r="1" fill="#2a1d15"/><circle cx="29" cy="17" r="1" fill="#2a1d15"/>
+<rect x="10" y="23" width="28" height="4" rx="2" fill="#f1a33a"/><rect x="11" y="29" width="26" height="6" rx="3" fill="#f1a33a"/></svg><span class="marca-nome">Tostado <em>Burger</em></span></a>
   </header>
   <main class="texto-legal">
     <h1 class="titulo">Privacidade</h1>
@@ -30,8 +37,7 @@
     <p><a class="link" href="./">← Voltar ao cardápio</a></p>
   </main>
   <footer class="rodape">
-    <p class="rodape-marca">Tostado <em>Burger</em></p>
-    <p class="rodape-base">Site de demonstração: negócio fictício.</p>
+    <p class="rodape-base">Tostado Burger · site de demonstração, com negócio fictício</p>
   </footer>
 </body>
 </html>

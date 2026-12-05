@@ -1,50 +1,50 @@
-NEGÓCIO FICTÍCIO — TOSTADO BURGER (SITE DE DEMONSTRAÇÃO)
+NEGÓCIO FICTÍCIO — TOSTADO BURGER (versão 2), SITE DE DEMONSTRAÇÃO
 
-Criado para testar a skill site-negocio-local. Nome, endereço, preços e número de
-WhatsApp são ilustrativos. O número (55 00 0000-00000) não existe, de propósito,
-para nenhum teste chegar a uma pessoa real. O site tem noindex: o Google não indexa.
+Nome, endereço, preços e número de WhatsApp são ilustrativos. O número
+(55 00 0000-00000) não existe, de propósito, para nenhum teste chegar a
+uma pessoa real. O site tem noindex: o Google não indexa.
 
-SOBRE O NEGÓCIO (briefing)
-Nome:            Tostado Burger
-Tipo:            hamburgueria de smash burger, entrega e retirada
-Local:           Rua dos Ipês, 88, Jardim Primavera (fictício)
-Por que escolher: carne prensada na chapa até formar crosta
-Ação do site:    fazer pedido pelo WhatsApp, com sacola
-Horário:         quarta, quinta e domingo 18h às 23h; sexta e sábado 18h às 23h30;
-                 segunda e terça fechado
-Pagamento:       Pix, cartão, dinheiro
-Identidade:      lanchonete de rua: amarelo-mostarda, vermelho ketchup, retícula de saco
-                 de papel, letreiro pintado com sombra em bloco, papel manteiga, quadro de
-                 letras de feltro, comandas, placa azul de rua
-Não pode ter:    avaliações inventadas
+DIREÇÃO DE ARTE
+Balcão claro de lanchonete: creme, âmbar de pão tostado e café; cartões
+arredondados, sombras suaves, muito respiro. Calmo no ritmo, vivo no
+movimento, e nenhuma animação depende de rolar a página:
+  ao abrir ...... o burger da abertura se monta camada por camada
+  sempre ........ vapor, bolhas no copo, folhas balançando, ilustrações
+                  flutuando devagar, rota tracejada correndo no mapa
+  ao tocar ...... cartões reagem ao mouse; o item tocado voa até a sacola
+Com "reduzir movimento" ligado no aparelho, tudo fica parado e completo.
+Fontes: Fraunces (títulos), Outfit (texto), Caveat (o "Feito na hora!"),
+todas no próprio site, licença SIL OFL (pasta fonts/).
+Ilustrações: todas em SVG dentro do index.html (sprite de <symbol> usado
+com <use>). Não há foto para baixar.
 
 O QUE TEM NESTA PASTA
-index.html               página única
-privacidade.html         política de privacidade
-css/style.css            visual, organizado por seção na ordem da página
-js/main.js               ponto de entrada: liga os módulos
-js/whatsapp.js           número, ícones e texto da mensagem do pedido
-js/sacola.js             sacola do pedido (só na memória da página)
-js/horario.js            horário de funcionamento e aviso aberto/fechado
-fonts/                   Bowlby One e Archivo (licença SIL OFL)
-img/compartilhar.jpg     imagem de compartilhamento 1200x630
+index.html          página única
+privacidade.html    política de privacidade
+css/style.css       visual, na ordem da página; o movimento fica no fim
+js/main.js          ponto de entrada: liga os módulos
+js/whatsapp.js      número, ícones e texto da mensagem do pedido
+js/sacola.js        sacola do pedido (só na memória da página)
+js/horario.js       horário e aviso aberto/fechado
+js/interacoes.js    "Ver pedido (n)" no topo e o voo do item até a sacola
+fonts/  img/        fontes e imagem de compartilhamento 1200x630
 
 COMO MUDAR
-Cardápio e preços: index.html, seção "Cardápio". Cada opção é um botão com data-item,
-                   data-tamanho (simples/duplo), data-tipo (acompanhamento, sobremesa,
-                   bebida: troca o ícone na mensagem) e o preço escrito nele. A sacola e a
-                   mensagem leem o preço desse texto.
-                   Mudou o menor/maior preço? Ajuste priceRange no <head>.
+Cardápio e preços: index.html, seção "Cardápio". Cada opção é um botão com
+                   data-item, data-tamanho, data-tipo (acompanhamento,
+                   sobremesa, bebida: troca o ícone na mensagem) e o preço
+                   escrito nele. A sacola e a mensagem leem o preço desse
+                   texto. Mudou o menor/maior preço? Ajuste priceRange no
+                   <head>.
 Número/mensagem:   js/whatsapp.js (bloco CONFIGURE AQUI).
-Horário:           tabela "Onde fica", rodapé, JSON-LD do <head> e SEMANA em js/horario.js.
+Horário:           tabela "Onde fica", rodapé, faixa de sexta e sábado,
+                   JSON-LD do <head> e SEMANA em js/horario.js.
 
 DEPOIS DE MUDAR CSS OU JS
-Aumente o número ?v= em todos os lugares (index.html, privacidade.html e imports dos
-arquivos em js/). Teste numa aba anônima.
+Aumente o número ?v= em todos os lugares (index.html, privacidade.html e
+imports em js/*.js). Sem isso, quem já abriu o site continua vendo o CSS
+e o JS antigos. Teste numa aba anônima.
 
-PARA VIRAR SITE REAL (trocar tudo)
-- Tirar a faixa .aviso-demo e o <meta name="robots" content="noindex"> das duas páginas.
-- Número do WhatsApp (js/whatsapp.js, href dos links wa.me no index.html, JSON-LD).
-- Nome, endereço, horários, cardápio e preços reais.
-- Fotos reais dos lanches no lugar da ilustração em SVG da abertura.
-- Domínio: sitemap.xml, robots.txt (SEU-DOMINIO) e og:image com endereço completo.
+PROVISÓRIO
+Tudo: é uma demonstração. Com um cliente real, fotos dos lanches dele
+podem substituir as ilustrações dos cartões do cardápio.
