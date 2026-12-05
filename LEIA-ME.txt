@@ -1,0 +1,50 @@
+NEGÓCIO FICTÍCIO — TOSTADO BURGER (SITE DE DEMONSTRAÇÃO)
+
+Criado para testar a skill site-negocio-local. Nome, endereço, preços e número de
+WhatsApp são ilustrativos. O número (55 00 0000-00000) não existe, de propósito,
+para nenhum teste chegar a uma pessoa real. O site tem noindex: o Google não indexa.
+
+SOBRE O NEGÓCIO (briefing)
+Nome:            Tostado Burger
+Tipo:            hamburgueria de smash burger, entrega e retirada
+Local:           Rua dos Ipês, 88, Jardim Primavera (fictício)
+Por que escolher: carne prensada na chapa até formar crosta
+Ação do site:    fazer pedido pelo WhatsApp, com sacola
+Horário:         quarta, quinta e domingo 18h às 23h; sexta e sábado 18h às 23h30;
+                 segunda e terça fechado
+Pagamento:       Pix, cartão, dinheiro
+Identidade:      lanchonete de rua: amarelo-mostarda, vermelho ketchup, retícula de saco
+                 de papel, letreiro pintado com sombra em bloco, papel manteiga, quadro de
+                 letras de feltro, comandas, placa azul de rua
+Não pode ter:    avaliações inventadas
+
+O QUE TEM NESTA PASTA
+index.html               página única
+privacidade.html         política de privacidade
+css/style.css            visual, organizado por seção na ordem da página
+js/main.js               ponto de entrada: liga os módulos
+js/whatsapp.js           número, ícones e texto da mensagem do pedido
+js/sacola.js             sacola do pedido (só na memória da página)
+js/horario.js            horário de funcionamento e aviso aberto/fechado
+fonts/                   Bowlby One e Archivo (licença SIL OFL)
+img/compartilhar.jpg     imagem de compartilhamento 1200x630
+
+COMO MUDAR
+Cardápio e preços: index.html, seção "Cardápio". Cada opção é um botão com data-item,
+                   data-tamanho (simples/duplo), data-tipo (acompanhamento, sobremesa,
+                   bebida: troca o ícone na mensagem) e o preço escrito nele. A sacola e a
+                   mensagem leem o preço desse texto.
+                   Mudou o menor/maior preço? Ajuste priceRange no <head>.
+Número/mensagem:   js/whatsapp.js (bloco CONFIGURE AQUI).
+Horário:           tabela "Onde fica", rodapé, JSON-LD do <head> e SEMANA em js/horario.js.
+
+DEPOIS DE MUDAR CSS OU JS
+Aumente o número ?v= em todos os lugares (index.html, privacidade.html e imports dos
+arquivos em js/). Teste numa aba anônima.
+
+PARA VIRAR SITE REAL (trocar tudo)
+- Tirar a faixa .aviso-demo e o <meta name="robots" content="noindex"> das duas páginas.
+- Número do WhatsApp (js/whatsapp.js, href dos links wa.me no index.html, JSON-LD).
+- Nome, endereço, horários, cardápio e preços reais.
+- Fotos reais dos lanches no lugar da ilustração em SVG da abertura.
+- Domínio: sitemap.xml, robots.txt (SEU-DOMINIO) e og:image com endereço completo.

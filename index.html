@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <!-- CSP: só recursos do próprio site. Ao mudar o script pequeno abaixo, gere o novo sha256 (LEIA-ME). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-5bQyKfRGejrFDYdUE4cIVnwUvpP7eEXoW67so6WFe2g='; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tostado Burger | Smash burger no Jardim Primavera (demonstração)</title>
+  <meta name="description" content="Hamburgueria fictícia de demonstração: smash burger na chapa, batata rústica e milk-shake. Monte o pedido no cardápio e envie pelo WhatsApp.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f4b41a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tostado Burger · Smash na chapa">
+  <meta property="og:description" content="Monte o pedido no cardápio e envie pelo WhatsApp.">
+  <meta property="og:image" content="img/compartilhar.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/bowlby-one.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/archivo.woff2" crossorigin>
+  <!-- ?v=: aumente o número sempre que mudar o CSS ou o JS -->
+  <link rel="stylesheet" href="css/style.css?v=1">
+  <link rel="modulepreload" href="js/whatsapp.js?v=1">
+  <link rel="modulepreload" href="js/sacola.js?v=1">
+  <link rel="modulepreload" href="js/horario.js?v=1">
+  <!-- marca que o JavaScript roda; se os módulos não confirmarem em 3 s, tira a marca e tudo aparece sem animação -->
+  <script>var h=document.documentElement;h.classList.add('js');setTimeout(function(){if(!h.hasAttribute('data-modulos'))h.classList.remove('js')},3000)</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Tostado Burger",
+    "servesCuisine": "Hambúrguer",
+    "telephone": "+55 00 00000-0000",
+    "priceRange": "R$ 5 – R$ 41",
+    "acceptsReservations": false,
+    "address": { "@type": "PostalAddress", "streetAddress": "Rua dos Ipês, 88 - Jardim Primavera", "addressCountry": "BR" },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Wednesday", "Thursday", "Sunday"], "opens": "18:00", "closes": "23:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday", "Saturday"], "opens": "18:00", "closes": "23:30" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="pular" href="#cardapio">Pular para o cardápio</a>
+  <p class="aviso-demo">Demonstração · hamburgueria fictícia, com preços e endereço ilustrativos</p>
+
+  <header class="topo">
+    <a class="marca" href="#inicio" aria-label="Tostado Burger, início">
+      <span class="marca-selo" aria-hidden="true">T</span>
+      <span class="marca-nome">Tostado <em>Burger</em></span>
+    </a>
+    <nav class="menu" aria-label="Seções">
+      <a href="#cardapio">Cardápio</a>
+      <a href="#como-pedir">Como pedir</a>
+      <a href="#onde-fica">Onde fica</a>
+    </nav>
+    <a class="botao botao-pedido botao-topo" href="https://wa.me/5500000000000" data-pedido target="_blank" rel="noopener noreferrer">Pedir pelo WhatsApp<span class="sr"> (abre o WhatsApp)</span></a>
+  </header>
+
+  <main id="inicio">
+    <section class="abertura" aria-labelledby="abertura-titulo">
+      <div class="abertura-texto">
+        <p class="abertura-faixa-chapa">Smash na chapa · Jardim Primavera</p>
+        <h1 class="letreiro" id="abertura-titulo">Tostado<span class="letreiro-sub">Burger</span></h1>
+        <p class="abertura-frase">Carne prensada na chapa bem quente até a borda virar crosta.</p>
+        <p class="abertura-sub">Escolha no cardápio, revise a sacola e mande o pedido pronto pelo WhatsApp.</p>
+        <div class="abertura-acoes">
+          <a class="botao botao-pedido" href="#cardapio">Ver o cardápio <span class="seta" aria-hidden="true">→</span></a>
+          <a class="botao botao-linha" href="https://wa.me/5500000000000" data-pedido target="_blank" rel="noopener noreferrer">Falar no WhatsApp<span class="sr"> (abre o WhatsApp)</span></a>
+        </div>
+      </div>
+
+      <div class="lanche" aria-hidden="true">
+        <span class="fumaca fumaca-1"></span><span class="fumaca fumaca-2"></span><span class="fumaca fumaca-3"></span>
+        <div class="lanche-papel">
+          <svg class="burger" viewBox="0 0 400 360">
+            <defs>
+              <linearGradient id="g-pao" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2a64a"/><stop offset=".55" stop-color="#d9822b"/><stop offset="1" stop-color="#a95a17"/></linearGradient>
+              <linearGradient id="g-carne" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b3a20"/><stop offset="1" stop-color="#3a1d0e"/></linearGradient>
+              <linearGradient id="g-queijo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#f2a900"/></linearGradient>
+              <path id="gergelim" d="M0 0c3-2 8-2 10 0-2 3-8 3-10 0z" fill="#fff3d6"/>
+            </defs>
+            <ellipse class="burger-sombra" cx="200" cy="334" rx="170" ry="16"/>
+            <path class="burger-pao-base" d="M52 286h296c0 26-22 40-60 40H112c-38 0-60-14-60-40z" fill="url(#g-pao)"/>
+            <path d="M44 262c40-10 272-10 312 0l-6 20c-30 12-270 12-300 0z" fill="url(#g-carne)"/>
+            <path class="burger-crosta" d="M44 262l-6 6 8 4-4 7 9 1 2 6 11-2c40 8 230 8 270 0l11 2 2-6 9-1-4-7 8-4-6-6z" fill="#2c140a"/>
+            <path d="M48 252h304l-10 16-16-6-12 22-14-18-18 10-6-12-22 18-12-20-20 14-14-16-20 18-16-18-14 12-14-16-18 20-10-18-18 12-12-14-14 16z" fill="url(#g-queijo)"/>
+            <path d="M42 232c44-12 272-12 316 0l-4 20c-30 12-278 12-308 0z" fill="url(#g-carne)"/>
+            <path d="M42 232l-6 6 7 4-3 7 9 2 3 5 10-3c40 8 236 8 276 0l10 3 3-5 9-2-3-7 7-4-6-6c-44-10-272-10-316 0z" fill="#2c140a" opacity=".85"/>
+            <path d="M50 222h300l-8 14-18-4-10 24-14-20-16 12-8-14-20 20-12-22-20 16-14-18-18 20-14-20-16 14-12-18-16 22-12-20-16 14-14-16-14 14z" fill="url(#g-queijo)"/>
+            <path class="burger-tomate" d="M58 208c40-8 244-8 284 0l-2 14c-40 6-240 6-280 0z" fill="#d7261e"/>
+            <path d="M40 196c20-8 24 6 40-2s22 8 40 0 22 8 40 0 22 8 40 0 22 8 40 0 22 8 40 0 22 8 40 0 22 8 40 2l-6 18c-30 8-290 8-318 0z" fill="#5fae3a"/>
+            <path d="M58 186c4-90 76-146 142-146s138 56 142 146c-60 10-224 10-284 0z" fill="url(#g-pao)"/>
+            <path d="M96 120c18-38 56-62 98-64" stroke="#ffd59a" stroke-width="10" stroke-linecap="round" fill="none" opacity=".55"/>
+            <g class="burger-gergelim">
+              <use href="#gergelim" x="150" y="80"/><use href="#gergelim" x="190" y="66" transform="rotate(-20 195 68)"/><use href="#gergelim" x="232" y="84"/>
+              <use href="#gergelim" x="120" y="112"/><use href="#gergelim" x="170" y="108" transform="rotate(25 175 110)"/><use href="#gergelim" x="214" y="112"/>
+              <use href="#gergelim" x="260" y="110" transform="rotate(-15 265 112)"/><use href="#gergelim" x="292" y="140"/><use href="#gergelim" x="100" y="148"/>
+              <use href="#gergelim" x="146" y="144"/><use href="#gergelim" x="196" y="140" transform="rotate(10 200 142)"/><use href="#gergelim" x="244" y="146"/>
+            </g>
+          </svg>
+          <span class="lanche-carimbo">Tostado<br><small>na chapa</small></span>
+        </div>
+      </div>
+
+      <ul class="abertura-info">
+        <li><span class="status" id="status-abertura">Quarta a domingo, a partir das 18h</span></li>
+        <li>Entrega e retirada</li>
+        <li><a href="#onde-fica">Rua dos Ipês, 88</a></li>
+      </ul>
+    </section>
+
+    <div class="ticket" aria-hidden="true"></div>
+
+    <section class="cardapio" id="cardapio" aria-labelledby="cardapio-titulo">
+      <div class="quadro">
+        <header class="cardapio-cabeca">
+          <p class="sobretitulo">Toque na opção para pôr na sacola</p>
+          <h2 class="titulo" id="cardapio-titulo">Cardápio</h2>
+          <p class="cardapio-nota">Pão brioche e carne de 90 g por disco. Duplo leva dois discos e dobro de queijo.</p>
+        </header>
+        <nav class="cardapio-abas" aria-label="Partes do cardápio">
+          <a href="#burgers">Burgers</a><a href="#acompanhamentos">Acompanhamentos</a><a href="#sobremesas">Sobremesas</a><a href="#bebidas">Bebidas</a>
+        </nav>
+
+        <div class="grupo" id="burgers">
+          <h3 class="grupo-titulo">Burgers</h3>
+          <ul class="pratos">
+            <li class="prato">
+              <div class="prato-info"><h4>Tostado Clássico <span class="prato-selo">A da casa</span></h4><p>Cheddar, cebola na chapa e molho da casa.</p></div>
+              <div class="opcoes"><button type="button" class="opcao" data-item="Tostado Clássico" data-tamanho="simples"><span class="opcao-tam">Simples</span><span class="opcao-preco">R$ 29</span></button><button type="button" class="opcao" data-item="Tostado Clássico" data-tamanho="duplo"><span class="opcao-tam">Duplo</span><span class="opcao-preco">R$ 36</span></button></div>
+            </li>
+            <li class="prato">
+              <div class="prato-info"><h4>Bacon Crocante</h4><p>Cheddar, bacon em tiras e maionese defumada.</p></div>
+              <div class="opcoes"><button type="button" class="opcao" data-item="Bacon Crocante" data-tamanho="simples"><span class="opcao-tam">Simples</span><span class="opcao-preco">R$ 33</span></button><button type="button" class="opcao" data-item="Bacon Crocante" data-tamanho="duplo"><span class="opcao-tam">Duplo</span><span class="opcao-preco">R$ 41</span></button></div>
+            </li>
+            <li class="prato">
+              <div class="prato-info"><h4>Salada</h4><p>Queijo prato, alface, tomate, picles e maionese.</p></div>
+              <div class="opcoes"><button type="button" class="opcao" data-item="Salada" data-tamanho="simples"><span class="opcao-tam">Simples</span><span class="opcao-preco">R$ 30</span></button><button type="button" class="opcao" data-item="Salada" data-tamanho="duplo"><span class="opcao-tam">Duplo</span><span class="opcao-preco">R$ 37</span></button></div>
+            </li>
+            <li class="prato">
+              <div class="prato-info"><h4>Cebola Caramelizada</h4><p>Queijo suíço, cebola caramelizada e mostarda com mel.</p></div>
+              <div class="opcoes"><button type="button" class="opcao" data-item="Cebola Caramelizada" data-tamanho="simples"><span class="opcao-tam">Simples</span><span class="opcao-preco">R$ 32</span></button><button type="button" class="opcao" data-item="Cebola Caramelizada" data-tamanho="duplo"><span class="opcao-tam">Duplo</span><span class="opcao-preco">R$ 40</span></button></div>
+            </li>
+            <li class="prato">
+              <div class="prato-info"><h4>Grão-de-bico <span class="prato-selo">Vegetariano</span></h4><p>Burger de grão-de-bico, queijo prato, tomate, rúcula e maionese de ervas.</p></div>
+              <div class="opcoes"><button type="button" class="opcao" data-item="Grão-de-bico"><span class="opcao-tam">Único</span><span class="opcao-preco">R$ 34</span></button></div>
+            </li>
+          </ul>
+        </div>
+        <div class="grupo" id="acompanhamentos">
+          <h3 class="grupo-titulo">Acompanhamentos</h3>
+          <ul class="pratos">
+            <li class="prato">
+              <div class="prato-info"><h4>Batata frita</h4><p>Corte rústico, com sal e alecrim.</p></div>
+              <div class="opcoes"><button type="button" class="opcao" data-item="Batata frita" data-tamanho="pequena" data-tipo="acompanhamento"><span class="opcao-tam">Pequena</span><span class="opcao-preco">R$ 14</span></button><button type="button" class="opcao" data-item="Batata frita" data-tamanho="grande" data-tipo="acompanhamento"><span class="opcao-tam">Grande</span><span class="opcao-preco">R$ 22</span></button></div>
+            </li>
+            <li class="prato">
+              <div class="prato-info"><h4>Batata com cheddar e bacon</h4></div>
+              <div class="opcoes"><button type="button" class="opcao" data-item="Batata com cheddar e bacon" data-tipo="acompanhamento"><span class="opcao-tam">Porção</span><span class="opcao-preco">R$ 28</span></button></div>
+            </li>
+            <li class="prato">
+              <div class="prato-info"><h4>Anéis de cebola</h4><p>Empanados na hora, com molho barbecue.</p></div>
+              <div class="opcoes"><button type="button" class="opcao" data-item="Anéis de cebola" data-tipo="acompanhamento"><span class="opcao-tam">Porção</span><span class="opcao-preco">R$ 22</span></button></div>
+            </li>
+          </ul>
+        </div>
+        <div class="grupo" id="sobremesas">
+          <h3 class="grupo-titulo">Sobremesas</h3>
+          <ul class="pratos">
+            <li class="prato">
+              <div class="prato-info"><h4>Milk-shake de doce de leite</h4></div>
+              <div class="opcoes"><button type="button" class="opcao" data-item="Milk-shake de doce de leite" data-tipo="sobremesa"><span class="opcao-tam">400 ml</span><span class="opcao-preco">R$ 22</span></button></div>
+            </li>
+            <li class="prato">
+              <div class="prato-info"><h4>Brownie com sorvete</h4><p>Brownie quente com bola de creme.</p></div>
+              <div class="opcoes"><button type="button" class="opcao" data-item="Brownie com sorvete" data-tipo="sobremesa"><span class="opcao-tam">Unidade</span><span class="opcao-preco">R$ 19</span></button></div>
+            </li>
+          </ul>
+        </div>
+        <div class="grupo" id="bebidas">
+          <h3 class="grupo-titulo">Bebidas</h3>
+          <ul class="pratos">
+            <li class="prato">
+              <div class="prato-info"><h4>Refrigerante</h4></div>
+              <div class="opcoes"><button type="button" class="opcao" data-item="Refrigerante lata" data-tipo="bebida"><span class="opcao-tam">Lata 350 ml</span><span class="opcao-preco">R$ 7</span></button></div>
+            </li>
+            <li class="prato">
+              <div class="prato-info"><h4>Limonada da casa</h4><p>Limão-taiti, hortelã e pouco açúcar.</p></div>
+              <div class="opcoes"><button type="button" class="opcao" data-item="Limonada da casa" data-tipo="bebida"><span class="opcao-tam">400 ml</span><span class="opcao-preco">R$ 12</span></button></div>
+            </li>
+            <li class="prato">
+              <div class="prato-info"><h4>Água</h4><p>Com ou sem gás.</p></div>
+              <div class="opcoes"><button type="button" class="opcao" data-item="Água" data-tipo="bebida"><span class="opcao-tam">500 ml</span><span class="opcao-preco">R$ 5</span></button></div>
+            </li>
+          </ul>
+        </div>
+        <p class="cardapio-sem-js">Para pedir, toque em <a class="link" href="https://wa.me/5500000000000" target="_blank" rel="noopener noreferrer">Pedir pelo WhatsApp</a> e diga os lanches e as quantidades.</p>
+      </div>
+    </section>
+
+    <section class="como-pedir" id="como-pedir" aria-labelledby="como-titulo">
+      <h2 class="titulo" id="como-titulo">Como pedir</h2>
+      <ol class="comandas">
+        <li><span class="comanda-num">1</span><h3>Escolha</h3><p>Toque em simples ou duplo e nos acompanhamentos.</p></li>
+        <li><span class="comanda-num">2</span><h3>Revise</h3><p>Na sacola, ajuste as quantidades e diga se é entrega ou retirada.</p></li>
+        <li><span class="comanda-num">3</span><h3>Envie</h3><p>O WhatsApp abre com o pedido escrito. A gente confirma o total e o tempo.</p></li>
+      </ol>
+    </section>
+
+    <section class="onde-fica" id="onde-fica" aria-labelledby="onde-titulo">
+      <div class="onde-texto">
+        <h2 class="titulo" id="onde-titulo">Onde fica</h2>
+        <address>Rua dos Ipês, 88<br>Jardim Primavera</address>
+        <p class="status status-grande" id="status-onde">Quarta a domingo, a partir das 18h</p>
+        <table class="horas">
+          <caption class="sr">Horário de funcionamento</caption>
+          <tbody>
+            <tr data-semana="0,3,4"><th scope="row">Quarta, quinta e domingo</th><td>18h às 23h</td></tr>
+            <tr data-semana="5,6"><th scope="row">Sexta e sábado</th><td>18h às 23h30</td></tr>
+            <tr data-semana="1,2"><th scope="row">Segunda e terça</th><td>Fechado</td></tr>
+          </tbody>
+        </table>
+        <p class="nota">Entrega no Jardim Primavera e bairros vizinhos; a taxa é informada na conversa, conforme o endereço.</p>
+      </div>
+      <div class="placa-rua" aria-hidden="true">
+        <span class="placa-rua-tipo">Rua</span>
+        <span class="placa-rua-nome">dos Ipês</span>
+        <span class="placa-rua-bairro">Jardim Primavera · 88</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p class="rodape-marca">Tostado <em>Burger</em></p>
+    <p>Rua dos Ipês, 88, Jardim Primavera · Quarta a domingo, a partir das 18h</p>
+    <p class="rodape-base"><a href="privacidade.html">Privacidade</a> · Site de demonstração</p>
+  </footer>
+  <div class="sacola-barra" id="sacola-barra" hidden>
+    <button type="button" class="sacola-abrir" id="sacola-abrir" aria-haspopup="dialog">
+      <span class="sacola-qtd" id="sacola-qtd">0</span>
+      <span class="sacola-txt">Ver pedido</span>
+      <span class="sacola-total" id="sacola-total-barra">R$ 0</span>
+    </button>
+  </div>
+  <p class="sr" id="sacola-anuncio" aria-live="polite"></p>
+
+  <dialog class="sacola" id="sacola" aria-labelledby="sacola-titulo">
+    <div class="sacola-cabeca">
+      <h2 id="sacola-titulo">Seu pedido</h2>
+      <button type="button" class="sacola-fechar" id="sacola-fechar" aria-label="Fechar o pedido">×</button>
+    </div>
+    <ul class="sacola-itens" id="sacola-itens"></ul>
+    <p class="sacola-vazia" id="sacola-vazia">A sacola está vazia. Toque numa opção do cardápio para começar.</p>
+    <p class="sacola-soma"><span>Total dos itens</span><strong id="sacola-total">R$ 0</strong></p>
+
+    <fieldset class="campo">
+      <legend>Como você quer receber?</legend>
+      <div class="escolhas">
+        <label class="escolha"><input type="radio" name="modo" value="entrega" checked> Entrega</label>
+        <label class="escolha"><input type="radio" name="modo" value="retirada"> Retirada no balcão</label>
+      </div>
+    </fieldset>
+    <div class="campo" id="campo-endereco">
+      <label for="endereco">Endereço de entrega</label>
+      <input id="endereco" type="text" autocomplete="street-address" placeholder="Rua, número e bairro" maxlength="120">
+    </div>
+    <fieldset class="campo">
+      <legend>Pagamento na entrega ou na retirada</legend>
+      <div class="escolhas">
+        <label class="escolha"><input type="radio" name="pagamento" value="Pix" checked> Pix</label>
+        <label class="escolha"><input type="radio" name="pagamento" value="Cartão"> Cartão</label>
+        <label class="escolha"><input type="radio" name="pagamento" value="Dinheiro"> Dinheiro</label>
+      </div>
+    </fieldset>
+    <div class="campo">
+      <label for="observacao">Observação <small>opcional</small></label>
+      <input id="observacao" type="text" placeholder="Ex.: sem cebola, troco para R$ 100" maxlength="120">
+    </div>
+
+    <p class="sacola-taxa" id="sacola-aviso">A taxa de entrega é informada na conversa, conforme o endereço.</p>
+    <a class="botao botao-pedido sacola-enviar" id="sacola-enviar" href="https://wa.me/5500000000000" target="_blank" rel="noopener noreferrer">Enviar pedido pelo WhatsApp<span class="sr"> (abre o WhatsApp)</span></a>
+  </dialog>
+
+  <script src="js/main.js?v=1" type="module"></script>
+</body>
+</html>
