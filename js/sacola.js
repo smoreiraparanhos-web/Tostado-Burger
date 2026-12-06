@@ -4,7 +4,7 @@
 // O preço vem sempre do texto do botão do cardápio, a única fonte dos preços: o que fica guardado
 // é só "qual item e quantos", e preço e nome são relidos do cardápio ao abrir a página.
 
-import { linkWhatsApp, mensagemPedido, reais } from './whatsapp.js?v=4';
+import { linkWhatsApp, mensagemPedido, reais } from './whatsapp.js?v=5';
 
 const CHAVE = 'tostado-pedido-v1';
 const VALIDADE = 24 * 60 * 60 * 1000;
@@ -45,6 +45,8 @@ export function iniciarSacola() {
     endereco: $('endereco'), observacao: $('observacao'), aviso: $('sacola-aviso'), anuncio: $('sacola-anuncio'),
   };
   const AVISO_TAXA = el.aviso.textContent;
+  // o ícone da lixeira vem pronto do HTML (um <template>), para não desenhar SVG no JavaScript
+  const lixeira = document.getElementById('icone-lixeira').content.firstElementChild;
   const chave = (b) => `${b.dataset.item}|${b.dataset.tamanho ?? ''}`;
   const porChave = new Map(botoes.map((b) => [chave(b), b]));
 
@@ -124,7 +126,18 @@ export function iniciarSacola() {
       botao('+', `Pôr mais um: ${item.nome}`, 1),
     );
     const preco = Object.assign(document.createElement('span'), { className: 'pm-item-preco', textContent: reais(item.preco * item.qtd) });
-    li.append(miniatura(item), texto, passo, preco);
+    // excluir tira o item inteiro, seja qual for a quantidade
+    const excluir = document.createElement('button');
+    excluir.type = 'button';
+    excluir.className = 'pm-excluir';
+    excluir.append(lixeira.cloneNode(true), document.createTextNode('Excluir'));
+    excluir.setAttribute('aria-label', `Excluir do pedido: ${item.nome}`);
+    excluir.addEventListener('click', () => {
+      sacola.delete(k);
+      atualizar();
+      el.anuncio.textContent = `${item.nome} saiu do pedido.`;
+    });
+    li.append(miniatura(item), texto, passo, preco, excluir);
     return li;
   }
 
@@ -138,13 +151,6 @@ export function iniciarSacola() {
     el.totalMenu.textContent = reais(total);
     el.menu.classList.toggle('com-itens', n > 0);
     el.menu.setAttribute('aria-label', n ? `Menu. Pedido com ${n} ${n === 1 ? 'item' : 'itens'}, ${reais(total)}` : 'Menu');
-
-    // quantidade de cada tamanho aparece no próprio botão do cardápio
-    for (const b of botoes) {
-      const q = sacola.get(chave(b))?.qtd ?? 0;
-      if (q) b.dataset.qtd = String(q); else delete b.dataset.qtd;
-      b.setAttribute('aria-label', `${b.dataset.item}${b.dataset.tamanho ? ` ${b.dataset.tamanho}` : ''}, ${b.querySelector('.opcao-preco').textContent}${q ? `, ${q} no pedido` : ''}. Pôr no pedido`);
-    }
 
     el.itens.replaceChildren(...[...sacola].map(([k, item]) => linha(k, item)));
     chavesAntes = new Set(sacola.keys());
@@ -161,8 +167,15 @@ export function iniciarSacola() {
     if (gravar) salvar();
   }
 
+  // o cardápio não guarda número: a quantidade fica só no pedido, onde dá para tirar e pôr.
+  // No botão, só um "adicionado" rápido (o + vira ✓) confirma o toque.
   for (const b of botoes) {
+    b.setAttribute('aria-label', `${b.dataset.item}${b.dataset.tamanho ? ` ${b.dataset.tamanho}` : ''}, ${b.querySelector('.opcao-preco').textContent}. Pôr no pedido`);
+    let volta = 0;
     b.addEventListener('click', () => {
+      b.classList.add('adicionou');
+      clearTimeout(volta);
+      volta = setTimeout(() => b.classList.remove('adicionou'), 1100);
       alterar(chave(b), 1);
       const nome = baseDoBotao(b).nome;
       el.anuncio.textContent = `${nome} no pedido. ${totalItens()} ${totalItens() === 1 ? 'item' : 'itens'}, ${reais(totalValor())}.`;
