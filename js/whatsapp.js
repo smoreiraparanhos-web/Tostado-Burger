@@ -38,7 +38,7 @@ export function mensagemPedido({ itens = [], endereco = '', pagamento = '', obse
   const total = itens.reduce((s, i) => s + i.preco * i.qtd, 0);
   const detalhes = [
     `💰 Total dos itens: ${reais(total)}`,
-    `🛵 Entrega: ${limpar(endereco) || 'endereço a combinar'}`,
+    limpar(endereco) && `🛵 Entrega: ${limpar(endereco)}`,
     limpar(pagamento) && `💳 Pagamento: ${limpar(pagamento)}`,
     limpar(observacao) && `📝 Observação: ${limpar(observacao)}`,
   ].filter(Boolean);

@@ -4,7 +4,7 @@
 // O preço vem sempre do texto do botão do cardápio, a única fonte dos preços: o que fica guardado
 // é só "qual item e quantos", e preço e nome são relidos do cardápio ao abrir a página.
 
-import { linkWhatsApp, mensagemPedido, reais } from './whatsapp.js?v=9';
+import { linkWhatsApp, mensagemPedido, reais } from './whatsapp.js?v=10';
 
 const CHAVE = 'tostado-pedido-v1';
 const VALIDADE = 24 * 60 * 60 * 1000;
@@ -44,7 +44,6 @@ export function iniciarSacola() {
     entrega: $('pedido-entrega'), rodape: $('pedido-rodape'), limpar: $('pedido-limpar'),
     endereco: $('endereco'), observacao: $('observacao'), aviso: $('sacola-aviso'), anuncio: $('sacola-anuncio'),
   };
-  const AVISO_TAXA = el.aviso.textContent;
   // o ícone da lixeira vem pronto do HTML (um <template>), para não desenhar SVG no JavaScript
   const lixeira = document.getElementById('icone-lixeira').content.firstElementChild;
   const chave = (b) => `${b.dataset.item}|${b.dataset.tamanho ?? ''}`;
@@ -160,7 +159,7 @@ export function iniciarSacola() {
     el.limpar.hidden = n === 0;
     el.total.textContent = reais(total);
 
-    el.aviso.textContent = [AVISO_TAXA, fechadoAgora].filter(Boolean).join(' ');
+    el.aviso.textContent = fechadoAgora;
     el.enviar.href = linkWhatsApp(mensagemPedido({
       itens: [...sacola.values()], endereco: el.endereco.value, pagamento: pagamento(), observacao: el.observacao.value,
     }));
