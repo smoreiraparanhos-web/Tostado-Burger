@@ -4,7 +4,7 @@
 // O preço vem sempre do texto do botão do cardápio, a única fonte dos preços: o que fica guardado
 // é só "qual item e quantos", e preço e nome são relidos do cardápio ao abrir a página.
 
-import { linkWhatsApp, mensagemPedido, reais } from './whatsapp.js?v=6';
+import { linkWhatsApp, mensagemPedido, reais } from './whatsapp.js?v=7';
 
 const CHAVE = 'tostado-pedido-v1';
 const VALIDADE = 24 * 60 * 60 * 1000;

@@ -14,7 +14,9 @@ movimento, e nenhuma animação depende de rolar a página:
                   batatas que somem; então um lanche novo cai no lugar
   sempre ........ vapor, bolhas no copo, folhas balançando, ilustrações
                   flutuando devagar
-  burgers ....... o boi, de guardanapo, come um burger em três mordidas
+  burgers ....... o boi, de guardanapo, leva o burger à boca com a pata,
+                  morde três vezes, mastiga de bochecha cheia, engole, lambe
+                  o beiço e ganha outro (ciclo de 12 s)
   vitrine ....... um burger por vez se desmonta em camadas com o nome de
                   cada ingrediente; troca sozinha a cada 6,5 s
   ao tocar ...... o botão de tamanho reage ao mouse (e a arte do cartão
@@ -25,7 +27,7 @@ Só o que é clicável reage ao mouse. O que está fora da tela fica pausado
 PÁGINA, DE CIMA PARA BAIXO
   abertura ..... só a marca grande, a promessa e "Ver o cardápio"
   cardápio ..... com o aviso aberto/fechado no topo; o grupo Burgers abre
-                 com o boi comendo e a frase dos 90 g
+                 com um cartão: 90 g de carne por disco e o boi comendo
   vitrine ...... faixa escura: um burger por vez, camada por camada, com os
                  botões de pedir; sexta e sábado até 23h30 embaixo
   como pedir ... três passos; entrega no bairro e pagamento ficam no passo 2
@@ -38,6 +40,11 @@ foco de teclado num botão do burger, com o botão de pausa e fora da tela.
 Setas, abas e arrastar para o lado (celular) trocam na hora. Com "reduzir
 movimento", nada troca sozinho. Sem JavaScript, os cinco aparecem um
 embaixo do outro, já abertos.
+
+O BOI
+Desenho e roteiro em tostado-v2-gerador/boi.py; aparência e tempos da
+animação em boi_css.py, que o gerador grava no css/style.css entre os
+marcadores ">>> boi" e "<<< boi". Mude os tempos lá, não no style.css.
 
 TEXTURA
 img/grao.svg é um ruído gerado pelo próprio SVG (feTurbulence), repetido
