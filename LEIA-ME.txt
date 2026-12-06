@@ -9,6 +9,9 @@ Balcão claro de lanchonete: creme, âmbar de pão tostado e café; cartões
 arredondados, sombras suaves, muito respiro. Calmo no ritmo, vivo no
 movimento, e nenhuma animação depende de rolar a página:
   ao abrir ...... o burger da abertura se monta camada por camada
+  depois ........ a refeição é comida em ciclo de 16 s: duas mordidas
+                  (máscara no SVG), um gole que baixa o refri e três
+                  batatas que somem; então um lanche novo cai no lugar
   sempre ........ vapor, bolhas no copo, folhas balançando, ilustrações
                   flutuando devagar, rota tracejada correndo no mapa
   ao tocar ...... cartões reagem ao mouse; o item tocado voa até a sacola
