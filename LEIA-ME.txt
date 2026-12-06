@@ -19,11 +19,21 @@ movimento, e nenhuma animação depende de rolar a página:
 Só o que é clicável reage ao mouse. O que está fora da tela fica pausado
 (rolagem leve). Com "reduzir movimento" ligado, tudo fica parado e completo.
 
+PÁGINA, DE CIMA PARA BAIXO
+  abertura ..... só a marca grande, a promessa e "Ver o cardápio"
+  cardápio ..... com o aviso aberto/fechado no topo
+  na chapa ..... faixa escura: como o lanche é feito (90 g, brioche, na hora)
+  faixa ........ sexta e sábado até 23h30
+  como pedir ... três passos; entrega no bairro e pagamento ficam no passo 2
+  rodapé
+
 MENU E PEDIDO
 O topo rola com a página. Quando sai da tela, o botão "Menu" fica preso no
 canto, com a quantidade e o total do pedido. Ele abre o painel escuro:
 atalhos do cardápio, o pedido (com miniaturas), endereço, pagamento,
-horário e o botão de enviar, preso embaixo. O pedido fica guardado no
+horário e o botão de enviar, preso embaixo. O cardápio não mostra
+quantidade: o botão de tamanho só confirma o toque (o + vira ✓). Tirar,
+pôr mais um ou excluir é no pedido. O pedido fica guardado no
 aparelho por 24 h (localStorage): recarregar não perde nada. Só entrega:
 o negócio não tem balcão.
 Fontes: Fraunces (títulos), Outfit (texto), Caveat (o "Feito na hora!"),
