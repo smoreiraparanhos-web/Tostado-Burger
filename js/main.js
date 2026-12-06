@@ -1,9 +1,9 @@
 // Ponto de entrada: cada módulo cuida de uma parte da página.
-import { prepararLinksGerais } from './whatsapp.js?v=8';
-import { iniciarSacola } from './sacola.js?v=8';
-import { iniciarHorario } from './horario.js?v=8';
-import { iniciarMenu, iniciarPausaForaDaTela, iniciarVooParaSacola } from './interacoes.js?v=8';
-import { iniciarVitrine } from './vitrine.js?v=8';
+import { prepararLinksGerais } from './whatsapp.js?v=9';
+import { iniciarSacola } from './sacola.js?v=9';
+import { iniciarHorario } from './horario.js?v=9';
+import { iniciarMenu, iniciarPausaForaDaTela, iniciarVooParaSacola, iniciarCardapio } from './interacoes.js?v=9';
+import { iniciarVitrine } from './vitrine.js?v=9';
 
 // Confirma ao script do <head> que os módulos carregaram. Sem isso, em 3 s ele tira a marca .js.
 document.documentElement.dataset.modulos = 'ok';
@@ -12,7 +12,7 @@ document.documentElement.dataset.modulos = 'ok';
 prepararLinksGerais();
 
 // a sacola antes do horário: ela escuta o evento 'horario' que o horário dispara
-for (const iniciar of [iniciarSacola, iniciarHorario, iniciarMenu, iniciarPausaForaDaTela, iniciarVooParaSacola, iniciarVitrine]) {
+for (const iniciar of [iniciarSacola, iniciarHorario, iniciarMenu, iniciarPausaForaDaTela, iniciarVooParaSacola, iniciarCardapio, iniciarVitrine]) {
   // um erro num módulo não pode derrubar o resto da página
   try { iniciar(); } catch (erro) { console.error(erro); }
 }

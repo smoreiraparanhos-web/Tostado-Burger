@@ -21,12 +21,12 @@
   <link rel="preload" as="font" type="font/woff2" href="fonts/fraunces.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/outfit.woff2" crossorigin>
   <!-- ?v=: aumente o número sempre que mudar o CSS ou o JS (e nos imports de js/main.js) -->
-  <link rel="stylesheet" href="css/style.css?v=8">
-  <link rel="modulepreload" href="js/whatsapp.js?v=8">
-  <link rel="modulepreload" href="js/sacola.js?v=8">
-  <link rel="modulepreload" href="js/horario.js?v=8">
-  <link rel="modulepreload" href="js/interacoes.js?v=8">
-  <link rel="modulepreload" href="js/vitrine.js?v=8">
+  <link rel="stylesheet" href="css/style.css?v=9">
+  <link rel="modulepreload" href="js/whatsapp.js?v=9">
+  <link rel="modulepreload" href="js/sacola.js?v=9">
+  <link rel="modulepreload" href="js/horario.js?v=9">
+  <link rel="modulepreload" href="js/interacoes.js?v=9">
+  <link rel="modulepreload" href="js/vitrine.js?v=9">
   <!-- marca que o JavaScript roda; se os módulos não confirmarem em 3 s, tira a marca e tudo aparece sem animação -->
   <script>var h=document.documentElement;h.classList.add('js');setTimeout(function(){if(!h.hasAttribute('data-modulos'))h.classList.remove('js')},3000)</script>
   <script type="application/ld+json">
@@ -161,27 +161,28 @@
 
     </section>
 
-    <!-- CARDÁPIO: cada opção é um botão com data-item, data-tamanho, data-tipo e o preço escrito;
-         a sacola e a mensagem do WhatsApp leem o preço desse texto -->
-    <section class="cardapio" id="cardapio" aria-labelledby="cardapio-titulo">
-      <header class="secao-cabeca">
-        <p class="sobretitulo">Cardápio</p>
-        <h2 class="titulo" id="cardapio-titulo">Do pão tostado <em>à última batata.</em></h2>
-        <p class="secao-texto">Toque no tamanho e o item vai para o pedido. O duplo leva dois discos de carne e o dobro de queijo.</p>
-        <p class="status status-pilula" id="status-cardapio">Quarta a domingo, a partir das 18h</p>
-      </header>
-      <nav class="categorias-nav" aria-label="Partes do cardápio"><ul class="categorias"><li><a class="categoria" href="#burgers"><span class="categoria-circulo"><svg class="categoria-arte" viewBox="-210 -150 420 320" aria-hidden="true" focusable="false"><use href="#b-classico"/></svg></span><span class="categoria-nome">Burgers</span><span class="categoria-ir">Ver opções <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg></span></a></li><li><a class="categoria" href="#acompanhamentos"><span class="categoria-circulo"><svg class="categoria-arte" viewBox="-110 -170 220 320" aria-hidden="true" focusable="false"><use href="#i-fritas"/></svg></span><span class="categoria-nome">Acompanhamentos</span><span class="categoria-ir">Ver opções <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg></span></a></li><li><a class="categoria" href="#sobremesas"><span class="categoria-circulo"><svg class="categoria-arte" viewBox="-110 -170 220 320" aria-hidden="true" focusable="false"><use href="#i-shake"/></svg></span><span class="categoria-nome">Sobremesas</span><span class="categoria-ir">Ver opções <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg></span></a></li><li><a class="categoria" href="#bebidas"><span class="categoria-circulo"><svg class="categoria-arte" viewBox="-110 -170 220 320" aria-hidden="true" focusable="false"><use href="#i-copo"/></svg></span><span class="categoria-nome">Bebidas</span><span class="categoria-ir">Ver opções <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg></span></a></li></ul></nav>
-      
-      <div class="grupo grupo-burgers" id="burgers">
-        <h3 class="grupo-titulo">Burgers</h3>
-        <div class="burgers-destaque">
-          <div class="burgers-texto">
-            <p class="burgers-numero"><strong>90 g</strong><span>de carne fresca por disco</span></p>
-            <p class="burgers-legenda">Prensada na chapa até a crosta; por dentro, continua suculenta.</p>
-          </div>
-          <div class="burgers-cena">
-            <p class="rabisco">O boi aprova!<svg class="rabisco-tracos" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 30 14 18M18 34l4-16M30 30l6-10"/></svg></p>
-            <svg class="boi" viewBox="70 0 440 392" aria-hidden="true" focusable="false">
+    <!-- A CARNE: o boi comendo (boi.py, tempos em boi_css.py) ao lado do selo e do texto da carne -->
+    <section class="carne" id="carne" aria-labelledby="carne-titulo">
+      <div class="carne-texto">
+        <p class="sobretitulo">A carne</p>
+        <h2 class="titulo" id="carne-titulo">Prensada na chapa, <em>suculenta por dentro.</em></h2>
+        <p class="carne-legenda">O disco vai para a chapa bem quente e é prensado até formar a crosta. No duplo, são dois discos e o dobro de queijo.</p>
+        <a class="link-seta" href="#burgers">Ver os burgers <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="carne-cena">
+        <div class="carne-mancha" aria-hidden="true"></div>
+        <svg class="selo" viewBox="0 0 200 200" role="img" aria-labelledby="selo-texto">
+          <title id="selo-texto">90 gramas de carne fresca por disco</title>
+          <defs><path id="selo-volta" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1 -148 0"/></defs>
+          <circle class="selo-fundo" cx="100" cy="100" r="96"/>
+          <circle class="selo-aro" cx="100" cy="100" r="88"/>
+          <circle class="selo-aro" cx="100" cy="100" r="58"/>
+          <g class="selo-giro"><text class="selo-volta"><textPath href="#selo-volta" textLength="462" lengthAdjust="spacing">CARNE FRESCA ✦ POR DISCO ✦ CARNE FRESCA ✦ POR DISCO ✦</textPath></text></g>
+          <text class="selo-numero" x="100" y="112" text-anchor="middle">90<tspan class="selo-unidade" dx="3">g</tspan></text>
+          <path class="selo-estrela" d="M100 132l2.4 5 5.4.6-4 3.7 1.1 5.3-4.9-2.7-4.9 2.7 1.1-5.3-4-3.7 5.4-.6z"/>
+        </svg>
+        <p class="rabisco" aria-hidden="true">O boi aprova!<svg class="rabisco-tracos" viewBox="0 0 40 40"><path d="M6 30 14 18M18 34l4-16M30 30l6-10"/></svg></p>
+        <svg class="boi" viewBox="70 0 440 392" aria-hidden="true" focusable="false">
   <defs>
     <mask id="boi-mordidas" maskUnits="userSpaceOnUse" x="-80" y="-130" width="160" height="190">
   <rect x="-80" y="-130" width="160" height="190" fill="#fff"/>
@@ -194,12 +195,15 @@
   </defs>
 
   <!-- corpo e guardanapo -->
+  <g class="boi-corpo">
   <path class="boi-pelo" d="M140 350C146 292 196 254 252 248H328C384 254 434 292 440 350Z"/>
   <path class="boi-guardanapo" d="M240 250C262 264 318 264 340 250L306 334C298 343 282 343 274 334Z"/>
   <path class="boi-guardanapo" d="M244 252C232 238 214 238 204 246C214 256 232 258 244 252Z"/><path class="boi-guardanapo" d="M 336 252 C 348 238 366 238 376 246 C 366 256 348 258 336 252 Z"/>
   <path class="boi-dobra" d="M280 272C284 292 286 308 287 324M300 272C296 292 294 308 293 324"/>
+  </g>
 
-  <!-- cabeça -->
+  <!-- cabeça: tudo daqui até o focinho se move junto (inclina na mordida, balança mastigando) -->
+  <g class="boi-cabeca">
   <g class="boi-orelha-e"><path class="boi-pelo" d="M208 96C180 78 150 82 136 96C152 112 184 116 212 110Z"/><path class="boi-orelha-dentro" d="M202 99C182 89 162 89 152 95C166 105 186 107 204 105Z"/></g>
   <g class="boi-orelha-d"><path class="boi-pelo" d="M 372 96 C 400 78 430 82 444 96 C 428 112 396 116 368 110 Z"/><path class="boi-orelha-dentro" d="M 378 99 C 398 89 418 89 428 95 C 414 105 394 107 376 105 Z"/></g>
   <path class="boi-chifre" d="M240 60C224 44 224 26 234 12C238 30 248 42 262 50Z"/><path class="boi-chifre" d="M 340 60 C 356 44 356 26 346 12 C 342 30 332 42 318 50 Z"/>
@@ -211,8 +215,8 @@
   <circle class="boi-olho" cx="326" cy="112" r="28"/>
   <g class="boi-pupila-e"><circle class="boi-pupila" cx="254" cy="116" r="9"/><circle class="boi-brilho" cx="257" cy="112" r="2.6"/></g>
   <g class="boi-pupila-d"><circle class="boi-pupila" cx="326" cy="116" r="9"/><circle class="boi-brilho" cx="329" cy="112" r="2.6"/></g>
-  <g clip-path="url(#boi-olho-e)"><rect class="boi-palpebra" x="224" y="83" width="60" height="60"/></g>
-  <g clip-path="url(#boi-olho-d)"><rect class="boi-palpebra" x="296" y="83" width="60" height="60"/></g>
+  <g clip-path="url(#boi-olho-e)"><path class="boi-palpebra" d="M224 83H284V128C270 142 238 142 224 128Z"/></g>
+  <g clip-path="url(#boi-olho-d)"><path class="boi-palpebra" d="M296 83H356V128C342 142 310 142 296 128Z"/></g>
   <circle class="boi-olho-borda" cx="254" cy="112" r="28"/>
   <circle class="boi-olho-borda" cx="326" cy="112" r="28"/>
   <path class="boi-satisfeito" d="M236 118C246 106 262 106 272 118M308 118C318 106 334 106 344 118"/>
@@ -226,163 +230,42 @@
   <g class="boi-boca">
     <g class="boi-boca-dentro"><path class="boi-garganta" d="M224 212H356C354 234 330 250 290 250C250 250 226 234 224 212Z"/><ellipse class="boi-lingua" cx="290" cy="232" rx="32" ry="9"/></g>
     <g class="boi-maxilar">
-      <path class="boi-dente" d="M268 203H279V216H268ZM280 203H289V216H280ZM291 203H300V216H291ZM301 203H312V216H301Z"/>
       <path class="boi-focinho-cor" d="M222 212H358C356 237 330 254 290 254C250 254 224 237 222 212Z"/>
     </g>
   </g>
 
-  <!-- o lanche, entre o maxilar e o focinho -->
-  <g transform="translate(290 296)"><g class="boi-sobe"><g class="boi-lanche"><g mask="url(#boi-mordidas)"><path class="b-pao" d="M-60 26H60C62 40 52 48 40 48H-40C-52 48 -62 40 -60 26Z"/>
+  <!-- o lanche, entre o maxilar e o focinho. Ele está dentro da cabeça (é o que o faz entrar na boca),
+       então desfaz a inclinação dela: boi-sobe-lanche gira ao contrário, em volta do mesmo pivô -->
+  <g class="boi-sobe-lanche"><g transform="translate(290 296)"><g class="boi-lanche"><g mask="url(#boi-mordidas)"><path class="b-pao" d="M-60 26H60C62 40 52 48 40 48H-40C-52 48 -62 40 -60 26Z"/>
 <path class="b-carne" d="M-64 13C-64 7 -60 4 -54 4H54C60 4 64 7 64 13C64 21 60 26 54 26H-54C-60 26 -64 21 -64 13Z"/>
 <path class="b-queijo" d="M-64 2H64L57 12 48 6 38 18 28 6 16 15 4 6 -8 17 -20 6 -32 15 -44 6 -54 13Z"/>
 <path class="b-alface" d="M-70 0Q-62 -8 -54 -1T-38 -1T-22 -1T-6 -1T10 -1T26 -1T42 -1T58 -1T70 0L66 4H-66Z"/>
 <path class="b-pao" d="M-62 0C-62 -28 -34 -44 0 -44C34 -44 62 -28 62 0Z"/>
 <g class="b-gergelim"><ellipse cx="-34" cy="-20" rx="3.4" ry="2" transform="rotate(-20 -34 -20)"/><ellipse cx="-14" cy="-30" rx="3.4" ry="2" transform="rotate(8 -14 -30)"/><ellipse cx="8" cy="-31" rx="3.4" ry="2" transform="rotate(-10 8 -31)"/><ellipse cx="28" cy="-24" rx="3.4" ry="2" transform="rotate(16 28 -24)"/><ellipse cx="-22" cy="-8" rx="3.4" ry="2" transform="rotate(12 -22 -8)"/><ellipse cx="2" cy="-16" rx="3.4" ry="2" transform="rotate(-6 2 -16)"/><ellipse cx="40" cy="-10" rx="3.4" ry="2" transform="rotate(-22 40 -10)"/><ellipse cx="-44" cy="-6" rx="3.4" ry="2" transform="rotate(24 -44 -6)"/><ellipse cx="18" cy="-6" rx="3.4" ry="2" transform="rotate(10 18 -6)"/></g></g></g></g></g>
+  <g class="boi-dentes"><path class="boi-dente" d="M272 205H288.5V222C288.5 227 284.5 229 280.25 229C276 229 272 227 272 222Z"/><path class="boi-dente" d="M 308 205 H 291.5 V 222 C 291.5 227 295.5 229 299.75 229 C 304 229 308 227 308 222 Z"/></g>
 
   <!-- focinho -->
   <path class="boi-focinho-cor" d="M290 140C346 140 374 160 374 188C374 200 368 209 360 213H220C212 209 206 200 206 188C206 160 234 140 290 140Z"/>
   <ellipse class="boi-narina" cx="261" cy="178" rx="8" ry="11.5" transform="rotate(-14 261 178)"/>
   <ellipse class="boi-narina" cx="319" cy="178" rx="8" ry="11.5" transform="rotate(14 319 178)"/>
-  <path class="boi-boca-linha" d="M234 211C262 220 318 220 346 211"/>
+  <path class="boi-boca-linha" d="M236 207C240 213 245 215 251 214C268 221 312 221 329 214C335 215 340 213 344 207"/>
   <path class="boi-lingua-fora" d="M276 214C274 232 282 242 290 242C298 242 306 232 304 214Z"/>
   <g class="boi-migalhas"><circle cx="282" cy="226" r="4"/><circle cx="298" cy="230" r="3.2"/><circle cx="290" cy="236" r="3.6"/></g>
+  </g>
   <path class="boi-coracao" d="M290 40C282 28 264 30 264 44C264 56 280 64 290 74C300 64 316 56 316 44C316 30 298 28 290 40Z"/>
 
   <!-- as patas seguram o lanche pelos lados; o antebraço continua para baixo da mesa -->
   <g class="boi-sobe boi-patas">
-    <path class="boi-pelo" d="M202 300C196 330 188 370 180 420H222C226 372 232 334 238 300Z"/><path class="boi-pelo" d="M 378 300 C 384 330 392 370 400 420 H 358 C 354 372 348 334 342 300 Z"/>
-    <path class="boi-casco" d="M196 300C188 284 190 262 203 256C212 253 219 261 219 274V300ZM221 300V272C221 259 229 253 238 257C249 263 248 286 241 300Z"/><path class="boi-casco" d="M 384 300 C 392 284 390 262 377 256 C 368 253 361 261 361 274 V 300 Z M 359 300 V 272 C 359 259 351 253 342 257 C 331 263 332 286 339 300 Z"/>
-    <path class="boi-pelo" d="M190 296C196 304 204 300 208 306C214 300 222 306 228 300C234 306 242 302 246 296L242 316H196Z"/><path class="boi-pelo" d="M 390 296 C 384 304 376 300 372 306 C 366 300 358 306 352 300 C 346 306 338 302 334 296 L 338 316 H 384 Z"/>
+    <path class="boi-pelo" d="M204 304C200 334 194 374 188 420H228C230 374 234 336 238 304Z"/><path class="boi-pelo" d="M 376 304 C 380 334 386 374 392 420 H 352 C 350 374 346 336 342 304 Z"/>
+    <path class="boi-casco" d="M197 300C189 282 192 260 207 254C217 250 228 251 236 257C247 266 247 287 241 300Z"/><path class="boi-casco" d="M 383 300 C 391 282 388 260 373 254 C 363 250 352 251 344 257 C 333 266 333 287 339 300 Z"/>
+    <path class="boi-fenda" d="M219 254C218 266 218 278 219 290"/><path class="boi-fenda" d="M 361 254 C 362 266 362 278 361 290"/>
+    <path class="boi-punho" d="M193 298C207 305 231 305 245 298C248 304 247 311 243 315C229 321 209 321 195 315C191 311 190 304 193 298Z"/><path class="boi-punho" d="M 387 298 C 373 305 349 305 335 298 C 332 304 333 311 337 315 C 351 321 371 321 385 315 C 389 311 390 304 387 298 Z"/>
   </g>
 
   <!-- mesa com toalha xadrez -->
   <path class="boi-mesa" d="M84 338H496C500 338 502 340 502 344V378C502 386 496 392 488 392H92C84 392 78 386 78 378V344C78 340 80 338 84 338Z"/>
 </svg>
-          </div>
-        </div>
-        <ul class="cartoes">
-          <li class="cartao cartao-destaque">
-            <div class="cartao-arte"><span class="cartao-selo">A da casa</span><svg class="prato-arte" viewBox="-210 -150 420 320" aria-hidden="true" focusable="false"><use href="#b-classico"/></svg></div>
-            <div class="cartao-corpo">
-              <h4>Tostado Clássico</h4>
-              <p>Cheddar, cebola na chapa e molho da casa.</p>
-              <div class="opcoes"><button type="button" class="opcao" data-item="Tostado Clássico" data-tamanho="simples" data-arte="b-classico" data-vb="-210 -150 420 320"><svg class="discos" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9a9 6 0 0 1 18 0Z" fill="#e9a13c"/><rect x="3" y="10.0" width="18" height="3" rx="1.5" fill="#5c2c13"/><rect x="3" y="14.0" width="18" height="4" rx="2" fill="#e9a13c"/></svg><span class="opcao-tam">Simples</span><span class="opcao-preco">R$ 29</span><svg class="opcao-mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><svg class="opcao-ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg></button><button type="button" class="opcao" data-item="Tostado Clássico" data-tamanho="duplo" data-arte="b-classico" data-vb="-210 -150 420 320"><svg class="discos" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9a9 6 0 0 1 18 0Z" fill="#e9a13c"/><rect x="3" y="7.9" width="18" height="3" rx="1.5" fill="#5c2c13"/><rect x="3" y="12.1" width="18" height="3" rx="1.5" fill="#5c2c13"/><rect x="3" y="16.1" width="18" height="4" rx="2" fill="#e9a13c"/></svg><span class="opcao-tam">Duplo</span><span class="opcao-preco">R$ 36</span><svg class="opcao-mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><svg class="opcao-ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg></button></div>
-            </div>
-          </li>
-          <li class="cartao">
-            <div class="cartao-arte"><svg class="prato-arte" viewBox="-210 -150 420 320" aria-hidden="true" focusable="false"><use href="#b-bacon"/></svg></div>
-            <div class="cartao-corpo">
-              <h4>Bacon Crocante</h4>
-              <p>Cheddar, bacon em tiras e maionese defumada.</p>
-              <div class="opcoes"><button type="button" class="opcao" data-item="Bacon Crocante" data-tamanho="simples" data-arte="b-bacon" data-vb="-210 -150 420 320"><svg class="discos" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9a9 6 0 0 1 18 0Z" fill="#e9a13c"/><rect x="3" y="10.0" width="18" height="3" rx="1.5" fill="#5c2c13"/><rect x="3" y="14.0" width="18" height="4" rx="2" fill="#e9a13c"/></svg><span class="opcao-tam">Simples</span><span class="opcao-preco">R$ 33</span><svg class="opcao-mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><svg class="opcao-ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg></button><button type="button" class="opcao" data-item="Bacon Crocante" data-tamanho="duplo" data-arte="b-bacon" data-vb="-210 -150 420 320"><svg class="discos" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9a9 6 0 0 1 18 0Z" fill="#e9a13c"/><rect x="3" y="7.9" width="18" height="3" rx="1.5" fill="#5c2c13"/><rect x="3" y="12.1" width="18" height="3" rx="1.5" fill="#5c2c13"/><rect x="3" y="16.1" width="18" height="4" rx="2" fill="#e9a13c"/></svg><span class="opcao-tam">Duplo</span><span class="opcao-preco">R$ 41</span><svg class="opcao-mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><svg class="opcao-ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg></button></div>
-            </div>
-          </li>
-          <li class="cartao">
-            <div class="cartao-arte"><svg class="prato-arte" viewBox="-210 -150 420 320" aria-hidden="true" focusable="false"><use href="#b-salada"/></svg></div>
-            <div class="cartao-corpo">
-              <h4>Salada</h4>
-              <p>Queijo prato, alface, tomate, picles e maionese.</p>
-              <div class="opcoes"><button type="button" class="opcao" data-item="Salada" data-tamanho="simples" data-arte="b-salada" data-vb="-210 -150 420 320"><svg class="discos" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9a9 6 0 0 1 18 0Z" fill="#e9a13c"/><rect x="3" y="10.0" width="18" height="3" rx="1.5" fill="#5c2c13"/><rect x="3" y="14.0" width="18" height="4" rx="2" fill="#e9a13c"/></svg><span class="opcao-tam">Simples</span><span class="opcao-preco">R$ 30</span><svg class="opcao-mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><svg class="opcao-ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg></button><button type="button" class="opcao" data-item="Salada" data-tamanho="duplo" data-arte="b-salada" data-vb="-210 -150 420 320"><svg class="discos" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9a9 6 0 0 1 18 0Z" fill="#e9a13c"/><rect x="3" y="7.9" width="18" height="3" rx="1.5" fill="#5c2c13"/><rect x="3" y="12.1" width="18" height="3" rx="1.5" fill="#5c2c13"/><rect x="3" y="16.1" width="18" height="4" rx="2" fill="#e9a13c"/></svg><span class="opcao-tam">Duplo</span><span class="opcao-preco">R$ 37</span><svg class="opcao-mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><svg class="opcao-ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg></button></div>
-            </div>
-          </li>
-          <li class="cartao">
-            <div class="cartao-arte"><svg class="prato-arte" viewBox="-210 -150 420 320" aria-hidden="true" focusable="false"><use href="#b-cebola"/></svg></div>
-            <div class="cartao-corpo">
-              <h4>Cebola Caramelizada</h4>
-              <p>Queijo suíço, cebola caramelizada e mostarda com mel.</p>
-              <div class="opcoes"><button type="button" class="opcao" data-item="Cebola Caramelizada" data-tamanho="simples" data-arte="b-cebola" data-vb="-210 -150 420 320"><svg class="discos" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9a9 6 0 0 1 18 0Z" fill="#e9a13c"/><rect x="3" y="10.0" width="18" height="3" rx="1.5" fill="#5c2c13"/><rect x="3" y="14.0" width="18" height="4" rx="2" fill="#e9a13c"/></svg><span class="opcao-tam">Simples</span><span class="opcao-preco">R$ 32</span><svg class="opcao-mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><svg class="opcao-ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg></button><button type="button" class="opcao" data-item="Cebola Caramelizada" data-tamanho="duplo" data-arte="b-cebola" data-vb="-210 -150 420 320"><svg class="discos" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9a9 6 0 0 1 18 0Z" fill="#e9a13c"/><rect x="3" y="7.9" width="18" height="3" rx="1.5" fill="#5c2c13"/><rect x="3" y="12.1" width="18" height="3" rx="1.5" fill="#5c2c13"/><rect x="3" y="16.1" width="18" height="4" rx="2" fill="#e9a13c"/></svg><span class="opcao-tam">Duplo</span><span class="opcao-preco">R$ 40</span><svg class="opcao-mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><svg class="opcao-ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg></button></div>
-            </div>
-          </li>
-          <li class="cartao">
-            <div class="cartao-arte"><span class="cartao-selo">Vegetariano</span><svg class="prato-arte" viewBox="-210 -150 420 320" aria-hidden="true" focusable="false"><use href="#b-grao"/></svg></div>
-            <div class="cartao-corpo">
-              <h4>Grão-de-bico</h4>
-              <p>Burger de grão-de-bico, queijo prato, tomate, rúcula e maionese de ervas.</p>
-              <div class="opcoes"><button type="button" class="opcao" data-item="Grão-de-bico" data-arte="b-grao" data-vb="-210 -150 420 320"><span class="opcao-tam">Único</span><span class="opcao-preco">R$ 34</span><svg class="opcao-mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><svg class="opcao-ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg></button></div>
-            </div>
-          </li>
-        </ul>
       </div>
-      <div class="grupo grupo-acompanhamentos" id="acompanhamentos">
-        <h3 class="grupo-titulo">Acompanhamentos</h3>
-        <ul class="cartoes">
-          <li class="cartao">
-            <div class="cartao-arte"><svg class="prato-arte" viewBox="-110 -170 220 320" aria-hidden="true" focusable="false"><use href="#i-fritas"/></svg></div>
-            <div class="cartao-corpo">
-              <h4>Batata frita</h4>
-              <p>Corte rústico, com sal e alecrim.</p>
-              <div class="opcoes"><button type="button" class="opcao" data-item="Batata frita" data-tamanho="pequena" data-tipo="acompanhamento" data-arte="i-fritas" data-vb="-110 -170 220 320"><span class="opcao-tam">Pequena</span><span class="opcao-preco">R$ 14</span><svg class="opcao-mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><svg class="opcao-ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg></button><button type="button" class="opcao" data-item="Batata frita" data-tamanho="grande" data-tipo="acompanhamento" data-arte="i-fritas" data-vb="-110 -170 220 320"><span class="opcao-tam">Grande</span><span class="opcao-preco">R$ 22</span><svg class="opcao-mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><svg class="opcao-ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg></button></div>
-            </div>
-          </li>
-          <li class="cartao">
-            <div class="cartao-arte"><svg class="prato-arte" viewBox="-160 -150 320 260" aria-hidden="true" focusable="false"><use href="#i-fritas-cheddar"/></svg></div>
-            <div class="cartao-corpo">
-              <h4>Batata com cheddar e bacon</h4>
-              <p>Batata rústica coberta de cheddar cremoso e bacon picado.</p>
-              <div class="opcoes"><button type="button" class="opcao" data-item="Batata com cheddar e bacon" data-tipo="acompanhamento" data-arte="i-fritas-cheddar" data-vb="-160 -150 320 260"><span class="opcao-tam">Porção</span><span class="opcao-preco">R$ 28</span><svg class="opcao-mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><svg class="opcao-ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg></button></div>
-            </div>
-          </li>
-          <li class="cartao">
-            <div class="cartao-arte"><svg class="prato-arte" viewBox="-160 -110 320 220" aria-hidden="true" focusable="false"><use href="#i-aneis"/></svg></div>
-            <div class="cartao-corpo">
-              <h4>Anéis de cebola</h4>
-              <p>Empanados na hora, com molho barbecue.</p>
-              <div class="opcoes"><button type="button" class="opcao" data-item="Anéis de cebola" data-tipo="acompanhamento" data-arte="i-aneis" data-vb="-160 -110 320 220"><span class="opcao-tam">Porção</span><span class="opcao-preco">R$ 22</span><svg class="opcao-mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><svg class="opcao-ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg></button></div>
-            </div>
-          </li>
-        </ul>
-      </div>
-      <div class="grupo grupo-sobremesas" id="sobremesas">
-        <h3 class="grupo-titulo">Sobremesas</h3>
-        <ul class="cartoes">
-          <li class="cartao">
-            <div class="cartao-arte"><svg class="prato-arte" viewBox="-110 -170 220 320" aria-hidden="true" focusable="false"><use href="#i-shake"/></svg></div>
-            <div class="cartao-corpo">
-              <h4>Milk-shake de doce de leite</h4>
-              <p>Batido na hora, com chantili e calda de doce de leite.</p>
-              <div class="opcoes"><button type="button" class="opcao" data-item="Milk-shake de doce de leite" data-tipo="sobremesa" data-arte="i-shake" data-vb="-110 -170 220 320"><span class="opcao-tam">400 ml</span><span class="opcao-preco">R$ 22</span><svg class="opcao-mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><svg class="opcao-ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg></button></div>
-            </div>
-          </li>
-          <li class="cartao">
-            <div class="cartao-arte"><svg class="prato-arte" viewBox="-160 -110 320 220" aria-hidden="true" focusable="false"><use href="#i-brownie"/></svg></div>
-            <div class="cartao-corpo">
-              <h4>Brownie com sorvete</h4>
-              <p>Brownie quente com bola de creme.</p>
-              <div class="opcoes"><button type="button" class="opcao" data-item="Brownie com sorvete" data-tipo="sobremesa" data-arte="i-brownie" data-vb="-160 -110 320 220"><span class="opcao-tam">Unidade</span><span class="opcao-preco">R$ 19</span><svg class="opcao-mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><svg class="opcao-ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg></button></div>
-            </div>
-          </li>
-        </ul>
-      </div>
-      <div class="grupo grupo-bebidas" id="bebidas">
-        <h3 class="grupo-titulo">Bebidas</h3>
-        <ul class="cartoes">
-          <li class="cartao">
-            <div class="cartao-arte"><svg class="prato-arte" viewBox="-110 -170 220 320" aria-hidden="true" focusable="false"><use href="#i-lata"/></svg></div>
-            <div class="cartao-corpo">
-              <h4>Refrigerante lata</h4>
-              <p>Gelado, na lata de 350 ml.</p>
-              <div class="opcoes"><button type="button" class="opcao" data-item="Refrigerante lata" data-tipo="bebida" data-arte="i-lata" data-vb="-110 -170 220 320"><span class="opcao-tam">Lata</span><span class="opcao-preco">R$ 7</span><svg class="opcao-mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><svg class="opcao-ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg></button></div>
-            </div>
-          </li>
-          <li class="cartao">
-            <div class="cartao-arte"><svg class="prato-arte" viewBox="-110 -170 220 320" aria-hidden="true" focusable="false"><use href="#i-limonada"/></svg></div>
-            <div class="cartao-corpo">
-              <h4>Limonada da casa</h4>
-              <p>Limão-taiti, hortelã e pouco açúcar.</p>
-              <div class="opcoes"><button type="button" class="opcao" data-item="Limonada da casa" data-tipo="bebida" data-arte="i-limonada" data-vb="-110 -170 220 320"><span class="opcao-tam">400 ml</span><span class="opcao-preco">R$ 12</span><svg class="opcao-mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><svg class="opcao-ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg></button></div>
-            </div>
-          </li>
-          <li class="cartao">
-            <div class="cartao-arte"><svg class="prato-arte" viewBox="-110 -170 220 320" aria-hidden="true" focusable="false"><use href="#i-agua"/></svg></div>
-            <div class="cartao-corpo">
-              <h4>Água</h4>
-              <p>Com ou sem gás.</p>
-              <div class="opcoes"><button type="button" class="opcao" data-item="Água" data-tipo="bebida" data-arte="i-agua" data-vb="-110 -170 220 320"><span class="opcao-tam">500 ml</span><span class="opcao-preco">R$ 5</span><svg class="opcao-mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><svg class="opcao-ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg></button></div>
-            </div>
-          </li>
-        </ul>
-      </div>
-      <p class="cardapio-sem-js">Para pedir, toque em <a class="link" href="https://wa.me/5500000000000" target="_blank" rel="noopener noreferrer">Pedir pelo WhatsApp</a> e diga os lanches e as quantidades.</p>
     </section>
 
     <!-- VITRINE: um burger por vez, desmontado camada por camada. Troca sozinha quando a barra da
@@ -448,6 +331,159 @@
         <button type="button" class="vitrine-pausar" aria-pressed="false"><span class="vitrine-pausar-icone" aria-hidden="true"></span><span class="sr">Pausar a vitrine</span></button>
       </div>
       <p class="vitrine-nota"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> Sexta e sábado, a chapa fica acesa até 23h30.</p>
+    </section>
+
+    <!-- CARDÁPIO: fechado num <details> com um convite; abre no botão, nas categorias e em qualquer link
+         para #cardapio ou para um grupo (interacoes.js). Sem JavaScript o <details> abre do mesmo jeito,
+         e o Ctrl+F do navegador abre sozinho para mostrar o que achou.
+         Cada opção é um botão com data-item, data-tamanho, data-tipo e o preço escrito;
+         a sacola e a mensagem do WhatsApp leem o preço desse texto -->
+    <section class="cardapio" id="cardapio" aria-labelledby="cardapio-titulo">
+      <header class="secao-cabeca">
+        <p class="sobretitulo">Cardápio</p>
+        <h2 class="titulo" id="cardapio-titulo">Do pão tostado <em>à última batata.</em></h2>
+        <p class="status status-pilula" id="status-cardapio">Quarta a domingo, a partir das 18h</p>
+      </header>
+      <nav class="categorias-nav" aria-label="Partes do cardápio"><ul class="categorias"><li><a class="categoria" href="#burgers"><span class="categoria-circulo"><svg class="categoria-arte" viewBox="-210 -150 420 320" aria-hidden="true" focusable="false"><use href="#b-classico"/></svg></span><span class="categoria-nome">Burgers</span><span class="categoria-ir">Ver opções <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg></span></a></li><li><a class="categoria" href="#acompanhamentos"><span class="categoria-circulo"><svg class="categoria-arte" viewBox="-110 -170 220 320" aria-hidden="true" focusable="false"><use href="#i-fritas"/></svg></span><span class="categoria-nome">Acompanhamentos</span><span class="categoria-ir">Ver opções <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg></span></a></li><li><a class="categoria" href="#sobremesas"><span class="categoria-circulo"><svg class="categoria-arte" viewBox="-110 -170 220 320" aria-hidden="true" focusable="false"><use href="#i-shake"/></svg></span><span class="categoria-nome">Sobremesas</span><span class="categoria-ir">Ver opções <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg></span></a></li><li><a class="categoria" href="#bebidas"><span class="categoria-circulo"><svg class="categoria-arte" viewBox="-110 -170 220 320" aria-hidden="true" focusable="false"><use href="#i-copo"/></svg></span><span class="categoria-nome">Bebidas</span><span class="categoria-ir">Ver opções <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg></span></a></li></ul></nav>
+      <details class="cardapio-completo" id="cardapio-completo">
+        <summary class="cardapio-abrir">
+          <span class="espiadas" aria-hidden="true"><span class="espiada"><svg class="espiada-arte" viewBox="-210 -150 420 320" aria-hidden="true" focusable="false"><use href="#b-classico"/></svg></span><span class="espiada"><svg class="espiada-arte" viewBox="-110 -170 220 320" aria-hidden="true" focusable="false"><use href="#i-fritas"/></svg></span><span class="espiada"><svg class="espiada-arte" viewBox="-110 -170 220 320" aria-hidden="true" focusable="false"><use href="#i-shake"/></svg></span><span class="espiada"><svg class="espiada-arte" viewBox="-110 -170 220 320" aria-hidden="true" focusable="false"><use href="#i-lata"/></svg></span><span class="espiada"><svg class="espiada-arte" viewBox="-210 -150 420 320" aria-hidden="true" focusable="false"><use href="#b-bacon"/></svg></span><span class="espiada"><svg class="espiada-arte" viewBox="-110 -170 220 320" aria-hidden="true" focusable="false"><use href="#i-limonada"/></svg></span></span>
+          <span class="cardapio-abrir-texto">
+            <strong><span class="quando-fechado">Abrir o cardápio</span><span class="quando-aberto">Fechar o cardápio</span></strong>
+            <small>13 itens, de R$&nbsp;5 a R$&nbsp;41</small>
+          </span>
+          <span class="cardapio-abrir-icone" aria-hidden="true"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg></span>
+        </summary>
+        <div class="cardapio-conteudo">
+          <p class="cardapio-dica">Toque no tamanho e o item vai para o pedido.</p>
+          
+        <div class="grupo grupo-burgers" id="burgers">
+          <h3 class="grupo-titulo">Burgers</h3>
+          <ul class="cartoes">
+          <li class="cartao">
+            <div class="cartao-arte"><svg class="prato-arte" viewBox="-210 -150 420 320" aria-hidden="true" focusable="false"><use href="#b-classico"/></svg></div>
+            <div class="cartao-corpo">
+              <h4>Tostado Clássico <span class="cartao-selo">A da casa</span></h4>
+              <p>Cheddar, cebola na chapa e molho da casa.</p>
+              <div class="opcoes"><button type="button" class="opcao" data-item="Tostado Clássico" data-tamanho="simples" data-arte="b-classico" data-vb="-210 -150 420 320"><svg class="discos" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9a9 6 0 0 1 18 0Z" fill="#e9a13c"/><rect x="3" y="10.0" width="18" height="3" rx="1.5" fill="#5c2c13"/><rect x="3" y="14.0" width="18" height="4" rx="2" fill="#e9a13c"/></svg><span class="opcao-tam">Simples</span><span class="opcao-preco">R$ 29</span><svg class="opcao-mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><svg class="opcao-ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg></button><button type="button" class="opcao" data-item="Tostado Clássico" data-tamanho="duplo" data-arte="b-classico" data-vb="-210 -150 420 320"><svg class="discos" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9a9 6 0 0 1 18 0Z" fill="#e9a13c"/><rect x="3" y="7.9" width="18" height="3" rx="1.5" fill="#5c2c13"/><rect x="3" y="12.1" width="18" height="3" rx="1.5" fill="#5c2c13"/><rect x="3" y="16.1" width="18" height="4" rx="2" fill="#e9a13c"/></svg><span class="opcao-tam">Duplo</span><span class="opcao-preco">R$ 36</span><svg class="opcao-mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><svg class="opcao-ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg></button></div>
+            </div>
+          </li>
+          <li class="cartao">
+            <div class="cartao-arte"><svg class="prato-arte" viewBox="-210 -150 420 320" aria-hidden="true" focusable="false"><use href="#b-bacon"/></svg></div>
+            <div class="cartao-corpo">
+              <h4>Bacon Crocante</h4>
+              <p>Cheddar, bacon em tiras e maionese defumada.</p>
+              <div class="opcoes"><button type="button" class="opcao" data-item="Bacon Crocante" data-tamanho="simples" data-arte="b-bacon" data-vb="-210 -150 420 320"><svg class="discos" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9a9 6 0 0 1 18 0Z" fill="#e9a13c"/><rect x="3" y="10.0" width="18" height="3" rx="1.5" fill="#5c2c13"/><rect x="3" y="14.0" width="18" height="4" rx="2" fill="#e9a13c"/></svg><span class="opcao-tam">Simples</span><span class="opcao-preco">R$ 33</span><svg class="opcao-mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><svg class="opcao-ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg></button><button type="button" class="opcao" data-item="Bacon Crocante" data-tamanho="duplo" data-arte="b-bacon" data-vb="-210 -150 420 320"><svg class="discos" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9a9 6 0 0 1 18 0Z" fill="#e9a13c"/><rect x="3" y="7.9" width="18" height="3" rx="1.5" fill="#5c2c13"/><rect x="3" y="12.1" width="18" height="3" rx="1.5" fill="#5c2c13"/><rect x="3" y="16.1" width="18" height="4" rx="2" fill="#e9a13c"/></svg><span class="opcao-tam">Duplo</span><span class="opcao-preco">R$ 41</span><svg class="opcao-mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><svg class="opcao-ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg></button></div>
+            </div>
+          </li>
+          <li class="cartao">
+            <div class="cartao-arte"><svg class="prato-arte" viewBox="-210 -150 420 320" aria-hidden="true" focusable="false"><use href="#b-salada"/></svg></div>
+            <div class="cartao-corpo">
+              <h4>Salada</h4>
+              <p>Queijo prato, alface, tomate, picles e maionese.</p>
+              <div class="opcoes"><button type="button" class="opcao" data-item="Salada" data-tamanho="simples" data-arte="b-salada" data-vb="-210 -150 420 320"><svg class="discos" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9a9 6 0 0 1 18 0Z" fill="#e9a13c"/><rect x="3" y="10.0" width="18" height="3" rx="1.5" fill="#5c2c13"/><rect x="3" y="14.0" width="18" height="4" rx="2" fill="#e9a13c"/></svg><span class="opcao-tam">Simples</span><span class="opcao-preco">R$ 30</span><svg class="opcao-mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><svg class="opcao-ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg></button><button type="button" class="opcao" data-item="Salada" data-tamanho="duplo" data-arte="b-salada" data-vb="-210 -150 420 320"><svg class="discos" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9a9 6 0 0 1 18 0Z" fill="#e9a13c"/><rect x="3" y="7.9" width="18" height="3" rx="1.5" fill="#5c2c13"/><rect x="3" y="12.1" width="18" height="3" rx="1.5" fill="#5c2c13"/><rect x="3" y="16.1" width="18" height="4" rx="2" fill="#e9a13c"/></svg><span class="opcao-tam">Duplo</span><span class="opcao-preco">R$ 37</span><svg class="opcao-mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><svg class="opcao-ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg></button></div>
+            </div>
+          </li>
+          <li class="cartao">
+            <div class="cartao-arte"><svg class="prato-arte" viewBox="-210 -150 420 320" aria-hidden="true" focusable="false"><use href="#b-cebola"/></svg></div>
+            <div class="cartao-corpo">
+              <h4>Cebola Caramelizada</h4>
+              <p>Queijo suíço, cebola caramelizada e mostarda com mel.</p>
+              <div class="opcoes"><button type="button" class="opcao" data-item="Cebola Caramelizada" data-tamanho="simples" data-arte="b-cebola" data-vb="-210 -150 420 320"><svg class="discos" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9a9 6 0 0 1 18 0Z" fill="#e9a13c"/><rect x="3" y="10.0" width="18" height="3" rx="1.5" fill="#5c2c13"/><rect x="3" y="14.0" width="18" height="4" rx="2" fill="#e9a13c"/></svg><span class="opcao-tam">Simples</span><span class="opcao-preco">R$ 32</span><svg class="opcao-mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><svg class="opcao-ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg></button><button type="button" class="opcao" data-item="Cebola Caramelizada" data-tamanho="duplo" data-arte="b-cebola" data-vb="-210 -150 420 320"><svg class="discos" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9a9 6 0 0 1 18 0Z" fill="#e9a13c"/><rect x="3" y="7.9" width="18" height="3" rx="1.5" fill="#5c2c13"/><rect x="3" y="12.1" width="18" height="3" rx="1.5" fill="#5c2c13"/><rect x="3" y="16.1" width="18" height="4" rx="2" fill="#e9a13c"/></svg><span class="opcao-tam">Duplo</span><span class="opcao-preco">R$ 40</span><svg class="opcao-mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><svg class="opcao-ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg></button></div>
+            </div>
+          </li>
+          <li class="cartao">
+            <div class="cartao-arte"><svg class="prato-arte" viewBox="-210 -150 420 320" aria-hidden="true" focusable="false"><use href="#b-grao"/></svg></div>
+            <div class="cartao-corpo">
+              <h4>Grão-de-bico <span class="cartao-selo">Vegetariano</span></h4>
+              <p>Burger de grão-de-bico, queijo prato, tomate, rúcula e maionese de ervas.</p>
+              <div class="opcoes"><button type="button" class="opcao" data-item="Grão-de-bico" data-arte="b-grao" data-vb="-210 -150 420 320"><span class="opcao-tam">Único</span><span class="opcao-preco">R$ 34</span><svg class="opcao-mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><svg class="opcao-ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg></button></div>
+            </div>
+          </li>
+          </ul>
+        </div>
+        <div class="grupo grupo-acompanhamentos" id="acompanhamentos">
+          <h3 class="grupo-titulo">Acompanhamentos</h3>
+          <ul class="cartoes">
+          <li class="cartao">
+            <div class="cartao-arte"><svg class="prato-arte" viewBox="-110 -170 220 320" aria-hidden="true" focusable="false"><use href="#i-fritas"/></svg></div>
+            <div class="cartao-corpo">
+              <h4>Batata frita</h4>
+              <p>Corte rústico, com sal e alecrim.</p>
+              <div class="opcoes"><button type="button" class="opcao" data-item="Batata frita" data-tamanho="pequena" data-tipo="acompanhamento" data-arte="i-fritas" data-vb="-110 -170 220 320"><span class="opcao-tam">Pequena</span><span class="opcao-preco">R$ 14</span><svg class="opcao-mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><svg class="opcao-ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg></button><button type="button" class="opcao" data-item="Batata frita" data-tamanho="grande" data-tipo="acompanhamento" data-arte="i-fritas" data-vb="-110 -170 220 320"><span class="opcao-tam">Grande</span><span class="opcao-preco">R$ 22</span><svg class="opcao-mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><svg class="opcao-ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg></button></div>
+            </div>
+          </li>
+          <li class="cartao">
+            <div class="cartao-arte"><svg class="prato-arte" viewBox="-160 -150 320 260" aria-hidden="true" focusable="false"><use href="#i-fritas-cheddar"/></svg></div>
+            <div class="cartao-corpo">
+              <h4>Batata com cheddar e bacon</h4>
+              <p>Batata rústica coberta de cheddar cremoso e bacon picado.</p>
+              <div class="opcoes"><button type="button" class="opcao" data-item="Batata com cheddar e bacon" data-tipo="acompanhamento" data-arte="i-fritas-cheddar" data-vb="-160 -150 320 260"><span class="opcao-tam">Porção</span><span class="opcao-preco">R$ 28</span><svg class="opcao-mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><svg class="opcao-ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg></button></div>
+            </div>
+          </li>
+          <li class="cartao">
+            <div class="cartao-arte"><svg class="prato-arte" viewBox="-160 -110 320 220" aria-hidden="true" focusable="false"><use href="#i-aneis"/></svg></div>
+            <div class="cartao-corpo">
+              <h4>Anéis de cebola</h4>
+              <p>Empanados na hora, com molho barbecue.</p>
+              <div class="opcoes"><button type="button" class="opcao" data-item="Anéis de cebola" data-tipo="acompanhamento" data-arte="i-aneis" data-vb="-160 -110 320 220"><span class="opcao-tam">Porção</span><span class="opcao-preco">R$ 22</span><svg class="opcao-mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><svg class="opcao-ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg></button></div>
+            </div>
+          </li>
+          </ul>
+        </div>
+        <div class="grupo grupo-sobremesas" id="sobremesas">
+          <h3 class="grupo-titulo">Sobremesas</h3>
+          <ul class="cartoes">
+          <li class="cartao">
+            <div class="cartao-arte"><svg class="prato-arte" viewBox="-110 -170 220 320" aria-hidden="true" focusable="false"><use href="#i-shake"/></svg></div>
+            <div class="cartao-corpo">
+              <h4>Milk-shake de doce de leite</h4>
+              <p>Batido na hora, com chantili e calda de doce de leite.</p>
+              <div class="opcoes"><button type="button" class="opcao" data-item="Milk-shake de doce de leite" data-tipo="sobremesa" data-arte="i-shake" data-vb="-110 -170 220 320"><span class="opcao-tam">400 ml</span><span class="opcao-preco">R$ 22</span><svg class="opcao-mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><svg class="opcao-ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg></button></div>
+            </div>
+          </li>
+          <li class="cartao">
+            <div class="cartao-arte"><svg class="prato-arte" viewBox="-160 -110 320 220" aria-hidden="true" focusable="false"><use href="#i-brownie"/></svg></div>
+            <div class="cartao-corpo">
+              <h4>Brownie com sorvete</h4>
+              <p>Brownie quente com bola de creme.</p>
+              <div class="opcoes"><button type="button" class="opcao" data-item="Brownie com sorvete" data-tipo="sobremesa" data-arte="i-brownie" data-vb="-160 -110 320 220"><span class="opcao-tam">Unidade</span><span class="opcao-preco">R$ 19</span><svg class="opcao-mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><svg class="opcao-ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg></button></div>
+            </div>
+          </li>
+          </ul>
+        </div>
+        <div class="grupo grupo-bebidas" id="bebidas">
+          <h3 class="grupo-titulo">Bebidas</h3>
+          <ul class="cartoes">
+          <li class="cartao">
+            <div class="cartao-arte"><svg class="prato-arte" viewBox="-110 -170 220 320" aria-hidden="true" focusable="false"><use href="#i-lata"/></svg></div>
+            <div class="cartao-corpo">
+              <h4>Refrigerante lata</h4>
+              <p>Gelado, na lata de 350 ml.</p>
+              <div class="opcoes"><button type="button" class="opcao" data-item="Refrigerante lata" data-tipo="bebida" data-arte="i-lata" data-vb="-110 -170 220 320"><span class="opcao-tam">Lata</span><span class="opcao-preco">R$ 7</span><svg class="opcao-mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><svg class="opcao-ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg></button></div>
+            </div>
+          </li>
+          <li class="cartao">
+            <div class="cartao-arte"><svg class="prato-arte" viewBox="-110 -170 220 320" aria-hidden="true" focusable="false"><use href="#i-limonada"/></svg></div>
+            <div class="cartao-corpo">
+              <h4>Limonada da casa</h4>
+              <p>Limão-taiti, hortelã e pouco açúcar.</p>
+              <div class="opcoes"><button type="button" class="opcao" data-item="Limonada da casa" data-tipo="bebida" data-arte="i-limonada" data-vb="-110 -170 220 320"><span class="opcao-tam">400 ml</span><span class="opcao-preco">R$ 12</span><svg class="opcao-mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><svg class="opcao-ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg></button></div>
+            </div>
+          </li>
+          <li class="cartao">
+            <div class="cartao-arte"><svg class="prato-arte" viewBox="-110 -170 220 320" aria-hidden="true" focusable="false"><use href="#i-agua"/></svg></div>
+            <div class="cartao-corpo">
+              <h4>Água</h4>
+              <p>Com ou sem gás.</p>
+              <div class="opcoes"><button type="button" class="opcao" data-item="Água" data-tipo="bebida" data-arte="i-agua" data-vb="-110 -170 220 320"><span class="opcao-tam">500 ml</span><span class="opcao-preco">R$ 5</span><svg class="opcao-mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><svg class="opcao-ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg></button></div>
+            </div>
+          </li>
+          </ul>
+        </div>
+          <p class="cardapio-sem-js">Para pedir, toque em <a class="link" href="https://wa.me/5500000000000" target="_blank" rel="noopener noreferrer">Pedir pelo WhatsApp</a> e diga os lanches e as quantidades.</p>
+        </div>
+      </details>
     </section>
 
     <!-- COMO PEDIR: três painéis que reproduzem a sacola de verdade -->
@@ -578,6 +614,6 @@
     </div>
   </dialog>
 
-  <script src="js/main.js?v=8" type="module"></script>
+  <script src="js/main.js?v=9" type="module"></script>
 </body>
 </html>
