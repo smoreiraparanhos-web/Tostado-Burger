@@ -14,9 +14,10 @@ movimento, e nenhuma animação depende de rolar a página:
                   batatas que somem; então um lanche novo cai no lugar
   sempre ........ vapor, bolhas no copo, folhas balançando, ilustrações
                   flutuando devagar
-  burgers ....... o boi, de guardanapo, leva o burger à boca com a pata,
-                  morde três vezes, mastiga de bochecha cheia, engole, lambe
-                  o beiço e ganha outro (ciclo de 12 s)
+  burgers ....... o boi, de frente e de guardanapo, leva o burger à boca
+                  com as duas patas, morde três vezes, mói de bochecha cheia,
+                  engole, lambe o beiço, sobe um coração e é servido de novo
+                  (ciclo de 12 s)
   vitrine ....... um burger por vez se desmonta em camadas com o nome de
                   cada ingrediente; troca sozinha a cada 6,5 s
   ao tocar ...... o botão de tamanho reage ao mouse (e a arte do cartão
