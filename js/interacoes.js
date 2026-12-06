@@ -1,31 +1,47 @@
-// Interações que respondem ao toque (nenhuma depende de rolar a página).
+// Interações da página. Nenhuma animação depende de rolar: a rolagem só decide onde fica o botão
+// do menu e quais animações estão visíveis (as que estão fora da tela ficam pausadas).
 const calmo = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Quando há itens na sacola, o botão do topo vira "Ver pedido (n)" e abre a sacola em vez do WhatsApp.
-export function iniciarAtalhoDaSacola() {
-  const barra = document.getElementById('sacola-barra');
-  const topo = document.querySelector('.botao-topo');
-  const abrir = document.getElementById('sacola-abrir');
-  if (!barra || !topo || !abrir) return;
-  const rotulo = topo.querySelector('span');
-  const aviso = topo.querySelector('.sr'); // "(abre o WhatsApp)": só vale enquanto o botão leva ao WhatsApp
-  const original = rotulo.textContent;
-  const sincronizar = () => {
-    const comItens = !barra.hidden;
-    rotulo.textContent = comItens ? `Ver pedido (${document.getElementById('sacola-qtd').textContent})` : original;
-    if (aviso) aviso.hidden = comItens;
-    topo.classList.toggle('com-itens', comItens);
-  };
-  topo.addEventListener('click', (e) => {
-    if (barra.hidden) return;
-    e.preventDefault();
-    abrir.click();
+// Menu: no topo da página, o botão fica no cabeçalho. Quando o cabeçalho sai da tela, o mesmo
+// botão fica preso no canto (classe .menu-solto no <html>), e a página mostra só o cardápio.
+// Um IntersectionObserver avisa quando o cabeçalho entra ou sai: não há código rodando a cada
+// pixel de rolagem.
+export function iniciarMenu() {
+  const topo = document.getElementById('topo');
+  const botao = document.getElementById('menu-botao');
+  const painel = document.getElementById('painel');
+  const fechar = document.getElementById('painel-fechar');
+  if (!topo || !botao || !painel) return;
+
+  new IntersectionObserver(([e]) => {
+    document.documentElement.classList.toggle('menu-solto', !e.isIntersecting);
+  }).observe(topo);
+
+  botao.addEventListener('click', () => {
+    painel.showModal();
+    botao.setAttribute('aria-expanded', 'true');
   });
-  new MutationObserver(sincronizar).observe(barra, { attributes: true, subtree: true, childList: true, characterData: true });
-  sincronizar();
+  painel.addEventListener('close', () => botao.setAttribute('aria-expanded', 'false'));
+  fechar.addEventListener('click', () => painel.close());
+  // tocar fora do painel fecha
+  painel.addEventListener('click', (e) => { if (e.target === painel) painel.close(); });
+  // atalhos (Burgers, Bebidas, Como pedir...): fecha o painel e a página rola até lá
+  painel.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) painel.close(); });
+  botao.setAttribute('aria-expanded', 'false');
 }
 
-// Ao tocar num tamanho, uma miniatura do lanche voa do botão até a barra da sacola.
+// Animações fora da tela continuam custando: cada quadro de uma animação dentro de um SVG obriga
+// o navegador a redesenhar a ilustração inteira (com as texturas da carne). Pausar o que não
+// está visível deixa a rolagem lisa; para quem olha, nada muda.
+export function iniciarPausaForaDaTela() {
+  const alvos = document.querySelectorAll('main > section, .topo');
+  const observador = new IntersectionObserver((entradas) => {
+    for (const e of entradas) e.target.classList.toggle('fora', !e.isIntersecting);
+  }, { rootMargin: '120px 0px' });
+  for (const alvo of alvos) observador.observe(alvo);
+}
+
+// Ao tocar num tamanho, uma miniatura do lanche voa do botão até o botão do menu.
 // É só um reforço visual: a sacola.js já adicionou o item e anunciou para leitores de tela.
 export function iniciarVooParaSacola() {
   document.addEventListener('click', (e) => {
@@ -34,7 +50,7 @@ export function iniciarVooParaSacola() {
     const arte = botao.closest('.cartao')?.querySelector('.prato-arte');
     if (!arte) return;
     requestAnimationFrame(() => {
-      const alvo = document.getElementById('sacola-qtd');
+      const alvo = document.getElementById('menu-qtd');
       if (!alvo || !alvo.offsetParent) return;
       const de = botao.getBoundingClientRect();
       const para = alvo.getBoundingClientRect();

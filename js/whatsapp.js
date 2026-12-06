@@ -12,8 +12,7 @@ const ABERTURA_SEM_ITENS = 'Olá! 👋 Vim pelo site e quero fazer um pedido. Po
 // Ícone de cada linha, pelo data-tipo do botão do cardápio (sem data-tipo: 'item').
 // 🍕 pizzaria, 🍔 lanchonete, 🍣 japonês, 🍰 doceria, 🛍️ loja...
 const ICONES = { item: '🍔', acompanhamento: '🍟', sobremesa: '🍦', bebida: '🥤' };
-const PERGUNTA_ENTREGA = 'Qual o valor da entrega e o tempo de espera?';
-const PERGUNTA_RETIRADA = 'Em quanto tempo fica pronto?';
+const PERGUNTA = 'Qual o valor da entrega e o tempo de espera?';
 // ==========================
 
 const LIMITE = 120;
@@ -33,21 +32,17 @@ export const reais = (n) => `R$ ${n.toLocaleString('pt-BR', { minimumFractionDig
 //   📝 Observação: sem cebola
 //
 //   Qual o valor da entrega e o tempo de espera?
-export function mensagemPedido({ itens = [], modo = 'entrega', endereco = '', pagamento = '', observacao = '' } = {}) {
+export function mensagemPedido({ itens = [], endereco = '', pagamento = '', observacao = '' } = {}) {
   if (!itens.length) return ABERTURA_SEM_ITENS;
   const linhas = itens.map((i) => `${ICONES[i.tipo] ?? ICONES.item} ${i.qtd}x ${limpar(i.nome)} · ${reais(i.preco * i.qtd)}`);
   const total = itens.reduce((s, i) => s + i.preco * i.qtd, 0);
-  const entrega = modo === 'retirada'
-    ? '🏃 Retirada no balcão'
-    : `🛵 Entrega: ${limpar(endereco) || 'endereço a combinar'}`;
   const detalhes = [
     `💰 Total dos itens: ${reais(total)}`,
-    entrega,
+    `🛵 Entrega: ${limpar(endereco) || 'endereço a combinar'}`,
     limpar(pagamento) && `💳 Pagamento: ${limpar(pagamento)}`,
     limpar(observacao) && `📝 Observação: ${limpar(observacao)}`,
   ].filter(Boolean);
-  const pergunta = modo === 'retirada' ? PERGUNTA_RETIRADA : PERGUNTA_ENTREGA;
-  return `${ABERTURA}\n\n${linhas.join('\n')}\n\n${detalhes.join('\n')}\n\n${pergunta}`;
+  return `${ABERTURA}\n\n${linhas.join('\n')}\n\n${detalhes.join('\n')}\n\n${PERGUNTA}`;
 }
 
 // Link direto para api.whatsapp.com: o wa.me redireciona para lá e, em alguns aparelhos,
@@ -57,7 +52,7 @@ export function linkWhatsApp(texto) {
   return `https://api.whatsapp.com/send?phone=${NUMERO_WHATSAPP}&text=${encodeURIComponent(texto)}`;
 }
 
-// links gerais (topo, abertura): abrem a conversa com a saudação
+// links gerais (abertura; topo quando não há JavaScript): abrem a conversa com a saudação
 export function prepararLinksGerais(raiz = document) {
   for (const link of raiz.querySelectorAll('a[data-pedido]')) link.href = linkWhatsApp(ABERTURA_SEM_ITENS);
 }

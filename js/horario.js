@@ -1,5 +1,5 @@
 // Horário de funcionamento no fuso de Brasília, seja qual for o fuso de quem visita.
-// Precisa bater com a tabela de horários, o rodapé e o JSON-LD do <head>.
+// Precisa bater com a tabela de horários (painel do menu), o rodapé e o JSON-LD do <head>.
 // Preenche todo .status[id] com "Aberto agora, até 23h30" / "Fechado agora · abre amanhã às 18h",
 // marca a linha de hoje em .horas tr[data-semana="2,3,4"] e avisa os outros módulos com o
 // evento 'horario' (a sacola usa para avisar que a loja está fechada).
