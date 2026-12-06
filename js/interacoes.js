@@ -47,7 +47,7 @@ export function iniciarVooParaSacola() {
   document.addEventListener('click', (e) => {
     const botao = e.target.closest('.opcao[data-item]');
     if (!botao || calmo()) return;
-    const arte = botao.closest('.cartao')?.querySelector('.prato-arte');
+    const arte = botao.closest('.cartao, .vitrine-slide')?.querySelector('.prato-arte, .vitrine-arte');
     if (!arte) return;
     requestAnimationFrame(() => {
       const alvo = document.getElementById('menu-qtd');

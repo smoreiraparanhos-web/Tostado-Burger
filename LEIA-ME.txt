@@ -14,6 +14,9 @@ movimento, e nenhuma animação depende de rolar a página:
                   batatas que somem; então um lanche novo cai no lugar
   sempre ........ vapor, bolhas no copo, folhas balançando, ilustrações
                   flutuando devagar
+  burgers ....... o boi, de guardanapo, come um burger em três mordidas
+  vitrine ....... um burger por vez se desmonta em camadas com o nome de
+                  cada ingrediente; troca sozinha a cada 6,5 s
   ao tocar ...... o botão de tamanho reage ao mouse (e a arte do cartão
                   junto); o item tocado voa até o botão do menu
 Só o que é clicável reage ao mouse. O que está fora da tela fica pausado
@@ -21,11 +24,24 @@ Só o que é clicável reage ao mouse. O que está fora da tela fica pausado
 
 PÁGINA, DE CIMA PARA BAIXO
   abertura ..... só a marca grande, a promessa e "Ver o cardápio"
-  cardápio ..... com o aviso aberto/fechado no topo
-  na chapa ..... faixa escura: como o lanche é feito (90 g, brioche, na hora)
-  faixa ........ sexta e sábado até 23h30
+  cardápio ..... com o aviso aberto/fechado no topo; o grupo Burgers abre
+                 com o boi comendo e a frase dos 90 g
+  vitrine ...... faixa escura: um burger por vez, camada por camada, com os
+                 botões de pedir; sexta e sábado até 23h30 embaixo
   como pedir ... três passos; entrega no bairro e pagamento ficam no passo 2
   rodapé
+
+VITRINE
+O tempo de cada burger é a barrinha da aba ativa (animação CSS). Quando ela
+termina, js/vitrine.js passa para o próximo. Para com o mouse em cima, com
+foco de teclado num botão do burger, com o botão de pausa e fora da tela.
+Setas, abas e arrastar para o lado (celular) trocam na hora. Com "reduzir
+movimento", nada troca sozinho. Sem JavaScript, os cinco aparecem um
+embaixo do outro, já abertos.
+
+TEXTURA
+img/grao.svg é um ruído gerado pelo próprio SVG (feTurbulence), repetido
+como fundo: dá o grão de papel kraft sem baixar foto.
 
 MENU E PEDIDO
 O topo rola com a página. Quando sai da tela, o botão "Menu" fica preso no
@@ -50,7 +66,8 @@ js/whatsapp.js      número, ícones e texto da mensagem do pedido
 js/sacola.js        pedido: itens, painel e o que fica guardado no aparelho
 js/horario.js       horário e aviso aberto/fechado
 js/interacoes.js    botão do menu no canto, pausa fora da tela, voo do item
-fonts/  img/        fontes e imagem de compartilhamento 1200x630
+js/vitrine.js       troca dos burgers da vitrine
+fonts/  img/        fontes, grão kraft e imagem de compartilhamento 1200x630
 
 COMO MUDAR
 Cardápio e preços: index.html, seção "Cardápio". Cada opção é um botão com
@@ -58,10 +75,12 @@ Cardápio e preços: index.html, seção "Cardápio". Cada opção é um botão 
                    sobremesa, bebida: troca o ícone na mensagem) e o preço
                    escrito nele, mais data-arte e data-vb (a miniatura no
                    pedido). O pedido e a mensagem leem o preço desse texto;
-                   o que fica guardado no aparelho é só item e quantidade. Mudou o menor/maior preço? Ajuste priceRange no
-                   <head>.
+                   o que fica guardado no aparelho é só item e quantidade.
+                   Os burgers aparecem duas vezes (cartões e vitrine):
+                   mude o preço nos dois. Mudou o menor/maior preço?
+                   Ajuste priceRange no <head>.
 Número/mensagem:   js/whatsapp.js (bloco CONFIGURE AQUI).
-Horário:           tabela do painel do menu, rodapé, faixa de sexta e sábado,
+Horário:           tabela do painel do menu, rodapé, nota da vitrine,
                    JSON-LD do <head> e SEMANA em js/horario.js.
 
 DEPOIS DE MUDAR CSS OU JS

@@ -3,6 +3,8 @@
    movimento. Nenhuma animação depende de rolar a página:
      ao abrir ......... o burger da abertura se monta camada por camada
      sempre ........... vapor, bolhas no copo, folhas balançando, ilustrações flutuando devagar
+     burgers .......... o boi come um burger em três mordidas, em ciclo
+     vitrine .......... um burger por vez se desmonta em camadas; troca sozinha (vitrine.js)
      ao tocar ......... o botão de tamanho reage ao mouse; o item tocado voa até o menu (interacoes.js)
    Só o que é clicável reage ao mouse. Animação fora da tela fica pausada (classe .fora).
    Com "reduzir movimento" ligado no aparelho, tudo fica parado e completo. */
@@ -45,7 +47,8 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: 1.5rem; -webkit-text-size-adjust: 100%; }
 @media (min-width: 1100px) { html { font-size: 106.25%; } }   /* 17px: tudo em rem cresce junto no desktop */
-body { margin: 0; overflow-x: clip; background: var(--creme); color: var(--cafe); font-family: var(--texto); font-size: 1.0625rem; font-weight: 500; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+/* papel kraft: um grão leve (img/grao.svg, ruído gerado pelo próprio SVG) que rola junto com a página */
+body { margin: 0; overflow-x: clip; background: var(--creme) url("../img/grao.svg"); color: var(--cafe); font-family: var(--texto); font-size: 1.0625rem; font-weight: 500; line-height: 1.6; -webkit-font-smoothing: antialiased; }
 svg { display: block; }
 a { color: inherit; }
 button, input { font: inherit; color: inherit; }
@@ -196,7 +199,7 @@ section > * { max-width: var(--largura); margin-inline: auto; }
 }
 
 /* ---------- cardápio ---------- */
-.cardapio { background: linear-gradient(180deg, var(--creme), #f8ecd7 30%, #f8ecd7 70%, var(--creme)); }
+.cardapio { background: url("../img/grao.svg"), linear-gradient(180deg, var(--creme), #efd9b4 14%, #efd9b4 86%, var(--creme)); }
 .categorias { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(1rem, 3vw, 2.6rem); margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
 .categoria { display: grid; justify-items: center; gap: .35rem; text-decoration: none; }
 .categoria-circulo { display: grid; place-items: center; width: 116px; height: 116px; border-radius: 50%; background: radial-gradient(circle at 50% 35%, #fff2dc, var(--pessego)); box-shadow: var(--sombra); transition: transform .45s var(--mola), box-shadow .3s; }
@@ -257,7 +260,7 @@ html:not(.js) .opcao { pointer-events: none; }
 .js .cardapio-sem-js { display: none; }
 
 /* miniatura que voa do botão até a sacola (criada pelo interacoes.js) */
-.voo { position: fixed; z-index: 60; width: 64px; height: 64px; pointer-events: none; filter: drop-shadow(0 8px 10px rgba(107, 58, 18, .3)); }
+svg.voo { position: fixed; z-index: 60; width: 64px; height: 64px; pointer-events: none; filter: drop-shadow(0 8px 10px rgba(107, 58, 18, .3)); }
 
 @media (max-width: 980px) {
   .cartao { flex-basis: calc((100% - 1.5rem) / 2); }
@@ -275,45 +278,113 @@ html:not(.js) .opcao { pointer-events: none; }
   .cartao-destaque h4 { font-size: 1.45rem; }
 }
 
-/* ---------- na chapa: o que antes se espremia na abertura ---------- */
-.chapa { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: clamp(2rem, 5vw, 4.5rem); max-width: var(--largura); margin: clamp(1rem, 3vw, 2rem) auto; padding-inline: clamp(1.5rem, 5vw, 4rem); border-radius: 36px; background: var(--cafe); color: var(--creme); }
-.chapa > * { max-width: none; margin: 0; }
-.chapa-texto { display: grid; gap: 1rem; justify-items: start; }
-.chapa .sobretitulo { color: var(--ambar); }
-.chapa .titulo em { color: var(--ambar-claro); }
-.chapa-texto p:last-child { max-width: 30rem; color: #e4d7c8; font-size: 1.12rem; }
-.chapa-fatos { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 1rem; }
-/* subgrid: as três linhas dividem as mesmas colunas, então as descrições começam alinhadas */
-.chapa-fatos li { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; column-gap: 1rem; padding: 1.1rem 1.3rem; border-radius: 22px; background: rgba(251, 244, 230, .06); box-shadow: inset 0 0 0 1px rgba(251, 244, 230, .1); }
-.chapa-fatos .icone { width: 46px; height: 46px; padding: 11px; border-radius: 50%; background: var(--ambar); color: var(--cafe); }
-.chapa-fatos strong { min-width: 5.2ch; font-family: var(--titulo); font-weight: 700; font-size: 1.7rem; color: var(--ambar-claro); line-height: 1; }
-.chapa-fatos span { color: #e4d7c8; line-height: 1.4; }
-@media (max-width: 860px) {
-  .chapa { grid-template-columns: 1fr; margin-inline: var(--gutter); padding-inline: clamp(1.2rem, 5vw, 2.5rem); border-radius: 28px; }
-}
-@media (max-width: 480px) {
-  .chapa-fatos { grid-template-columns: auto minmax(0, 1fr); }
-  .chapa-fatos li span { grid-column: 2; }
-  .chapa-fatos li strong { grid-column: 2; }
-  .chapa-fatos .icone { grid-row: span 2; }
+/* ---------- burgers: o boi dos cortes abre o grupo, ao lado do título ---------- */
+.burgers-cabeca { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; gap: clamp(1rem, 4vw, 3rem); margin-bottom: clamp(1.4rem, 3vw, 2.2rem); }
+.burgers-cabeca .grupo-titulo { margin-bottom: .6rem; font-size: clamp(2rem, 3.4vw, 2.7rem); }
+.burgers-cabeca .grupo-titulo::after { content: none; }
+.burgers-legenda { max-width: 26rem; color: var(--cafe-2); font-size: 1.08rem; }
+.burgers-legenda strong { font-family: var(--titulo); font-size: 1.35em; color: var(--ambar-texto); }
+/* boi de desenho animado: contorno café grosso, cores chapadas da paleta do site */
+.boi { justify-self: center; width: min(100%, 440px); height: auto; overflow: visible; }
+.boi :is(path, ellipse, circle) { stroke: var(--cafe); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.boi-pelo { fill: #c06a2c; }
+.boi-orelha { fill: #8a4519; }
+.boi-chifre { fill: #f3e7cf; }
+.boi-topete { fill: #5a3418; }
+.boi-olho { fill: #fff; }
+.boi-focinho-cor { fill: #f2cf9c; }
+.boi-guardanapo { fill: var(--papel); }
+.boi-casco { fill: #3a2418; }
+.boi .boi-sobrancelha, .boi .boi-boca, .boi .boi-dobra { fill: none; }
+.boi .boi-dobra { stroke-width: 1.6; opacity: .35; }
+.boi .boi-mesa { stroke-width: 3.5; }
+.boi :is(.boi-pupila, .boi-narina, .boi-orelha), .boi-lanche *, .boi-mordida * { stroke: none; }
+.boi-pupila { fill: var(--cafe); }
+.boi-narina { fill: #6b3a1c; }
+.boi-mordida { fill: #000; transform: scale(0); transform-box: fill-box; transform-origin: 100% 50%; }
+@media (max-width: 760px) {
+  .burgers-cabeca { grid-template-columns: 1fr; }
 }
 
-/* ---------- faixa ---------- */
-.faixa { padding-block: clamp(1rem, 3vw, 2rem); }
-.faixa-cartao { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: center; gap: 2rem; overflow: hidden; padding: clamp(2rem, 5vw, 3.5rem); border-radius: 32px; background: radial-gradient(circle at 85% 50%, var(--ambar-claro), var(--pessego-2) 45%, var(--pessego) 80%); }
-.faixa-texto { position: relative; z-index: 1; display: grid; gap: 1.1rem; justify-items: start; }
-.faixa .titulo { font-size: clamp(1.9rem, 3.6vw, 2.8rem); }
-.faixa .titulo em { display: block; color: #7a4206; }
-.faixa-texto > p { max-width: 30rem; color: #5a3d22; }
-.faixa-arte { position: relative; height: clamp(220px, 26vw, 300px); }
-.faixa-arte svg { position: absolute; overflow: visible; }
-.faixa-shake { left: 6%; bottom: 0; width: 30%; rotate: -6deg; }
-.faixa-burger { left: 26%; bottom: -2%; width: 62%; filter: drop-shadow(0 20px 20px rgba(107, 58, 18, .3)); }
-.faixa-aneis { right: -4%; bottom: -4%; width: 34%; }
-.faixa-folha { right: -2%; top: -6%; width: 34%; rotate: 30deg; }
+/* ---------- vitrine: um burger por vez, desmontado camada por camada ---------- */
+.vitrine { background: var(--noite) url("../img/grao.svg"); color: var(--creme); }
+.vitrine-cabeca { display: grid; justify-items: center; gap: .8rem; margin-bottom: clamp(1.6rem, 3vw, 2.4rem); text-align: center; }
+.vitrine .sobretitulo { color: var(--ambar); }
+.vitrine .titulo em { color: var(--ambar-claro); }
+
+/* todos os slides no mesmo lugar da grade: trocar é só cruzar opacidade, sem nada pular */
+.vitrine-palco { touch-action: pan-y; }
+.vitrine-slides { display: grid; grid-template-columns: minmax(0, 1fr); }
+.vitrine-slide {
+  grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(1rem, 4vw, 3rem);
+  padding: clamp(1.6rem, 4vw, 3.2rem); border-radius: 36px; background: var(--fundo-slide, #2a1d15) url("../img/grao.svg");
+  box-shadow: inset 0 0 0 1px rgba(251, 244, 230, .08), 0 40px 60px -40px #000;
+}
+/* cada burger tem a sua cor de fundo */
+.vitrine-classico { --fundo-slide: #3a2618; }
+.vitrine-bacon { --fundo-slide: #4f1d14; }
+.vitrine-salada { --fundo-slide: #1f3a26; }
+.vitrine-cebola { --fundo-slide: #3d1c34; }
+.vitrine-grao { --fundo-slide: #3a381c; }
+.vitrine-texto { display: grid; grid-template-columns: minmax(0, 1fr); gap: .9rem; min-width: 0; }
+.vitrine-num { font-weight: 700; font-size: .9rem; letter-spacing: .2em; color: var(--ambar-claro); font-variant-numeric: tabular-nums; }
+.vitrine-nome { font-family: var(--titulo); font-weight: 800; font-size: clamp(2.4rem, 5vw, 4rem); font-variation-settings: "SOFT" 60, "opsz" 96; line-height: 1; letter-spacing: -.02em; }
+.vitrine-desc { max-width: 26rem; color: var(--noite-texto-2); font-size: 1.15rem; }
+.vitrine-texto .opcoes { width: 100%; max-width: 28rem; color: var(--cafe); }
+.vitrine-arte { width: 100%; height: auto; max-height: 460px; overflow: visible; }
+
+/* as camadas: eK sobe K meios-passos, emK desce; o meio fica parado. Com o slide ativo, abrem. */
+.camada { transition: transform .9s var(--mola); }
+.rotulo { opacity: 0; transition: opacity .4s; }
+.rotulo path { fill: none; stroke: var(--creme); stroke-width: 1.5; opacity: .5; }
+.rotulo circle { fill: var(--ambar); }
+.rotulo text { font: 600 15px var(--texto); letter-spacing: .08em; text-transform: uppercase; fill: var(--creme); }
+:is(html:not(.js) .vitrine-slide, .vitrine.vista .vitrine-slide.ativo) .rotulo { opacity: 1; transition-delay: .55s; }
+:is(html:not(.js) .vitrine-slide, .vitrine.vista .vitrine-slide.ativo) {
+  & .e1 { transform: translateY(-17px); }  & .em1 { transform: translateY(17px); }
+  & .e2 { transform: translateY(-34px); }  & .em2 { transform: translateY(34px); }
+  & .e3 { transform: translateY(-51px); }  & .em3 { transform: translateY(51px); }
+  & .e4 { transform: translateY(-68px); }  & .em4 { transform: translateY(68px); }
+  & .e5 { transform: translateY(-85px); }  & .em5 { transform: translateY(85px); }
+  & .e6 { transform: translateY(-102px); } & .em6 { transform: translateY(102px); }
+}
+
+.vitrine-controles { display: flex; align-items: center; justify-content: center; gap: .6rem; margin-top: 1.4rem; }
+.vitrine-abas { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; }
+.vitrine-aba {
+  position: relative; overflow: hidden; min-height: 44px; padding: .5rem 1rem; border: 0; border-radius: 999px;
+  background: rgba(251, 244, 230, .08); color: var(--noite-texto-2); font-weight: 600; cursor: pointer; transition: background-color .2s, color .2s;
+}
+.vitrine-aba:hover { background: rgba(251, 244, 230, .16); color: var(--creme); }
+.vitrine-aba[aria-current] { background: var(--creme); color: var(--cafe); }
+/* a barrinha da aba ativa é o relógio da vitrine: quando chega ao fim, vitrine.js passa para o próximo */
+.vitrine-progresso { position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; background: var(--ambar); transform: scaleX(0); transform-origin: left; }
+.vitrine-seta, .vitrine-pausar {
+  display: grid; place-items: center; width: 44px; height: 44px; flex: none; border: 0; border-radius: 50%;
+  background: rgba(251, 244, 230, .08); color: var(--creme); cursor: pointer; transition: background-color .2s;
+}
+.vitrine-seta:hover, .vitrine-pausar:hover { background: rgba(251, 244, 230, .18); }
+.vitrine-anterior .icone { rotate: 180deg; }
+/* pausar: duas barras; pausada: um triângulo de "continuar" */
+.vitrine-pausar-icone { width: 12px; height: 14px; border-inline: 4px solid currentColor; }
+.vitrine-pausar[aria-pressed="true"] .vitrine-pausar-icone { width: 0; height: 0; margin-left: 4px; border: 0; border-block: 8px solid transparent; border-left: 13px solid currentColor; }
+.vitrine-nota { margin-top: 1.4rem; color: var(--noite-texto-2); text-align: center; }
+.vitrine-nota .icone { display: inline; margin-right: .35rem; vertical-align: -.2em; color: var(--ambar); }
+
+/* sem JavaScript: os burgers ficam um embaixo do outro, abertos, e os controles somem */
+html:not(.js) .vitrine-slides { gap: 1.5rem; }
+html:not(.js) .vitrine-slide { grid-area: auto; }
+html:not(.js) .vitrine-controles { display: none; }
+/* com JavaScript: só o ativo aparece */
+.js .vitrine-slide { opacity: 0; visibility: hidden; transition: opacity .6s, visibility 0s .6s; }
+.js .vitrine-slide.ativo { opacity: 1; visibility: visible; transition: opacity .6s; }
+
 @media (max-width: 760px) {
-  .faixa-cartao { grid-template-columns: 1fr; }
-  .faixa-arte { height: 220px; }
+  .vitrine-slide { grid-template-columns: minmax(0, 1fr); padding: 1.4rem 1.2rem 1.6rem; border-radius: 28px; }
+  .vitrine-arte { order: -1; max-height: 330px; }
+  .rotulo text { font-size: 18px; letter-spacing: .04em; }
+  .vitrine-controles { flex-wrap: wrap; }
+  .vitrine-abas { order: -1; width: 100%; }
 }
 
 /* ---------- como pedir: três painéis que reproduzem a sacola ---------- */
@@ -513,15 +584,23 @@ html:not(.js) .opcao { pointer-events: none; }
   .bolhas circle { animation: borbulhar 3.2s ease-in infinite; }
   .bolhas circle:nth-child(2) { animation-delay: -.8s; } .bolhas circle:nth-child(3) { animation-delay: -1.6s; }
   .bolhas circle:nth-child(4) { animation-delay: -2.1s; } .bolhas circle:nth-child(5) { animation-delay: -2.7s; }
-  .arte-folha-1, .faixa-folha { animation: folha 6s ease-in-out infinite alternate; transform-origin: 0% 100%; }
+  .arte-folha-1 { animation: folha 6s ease-in-out infinite alternate; transform-origin: 0% 100%; }
   .arte-folha-2 { animation: folha 7s ease-in-out -2s infinite alternate; transform-origin: 100% 0%; }
   .categoria-arte { animation: flutuar 6s ease-in-out infinite alternate; }
   .categorias li:nth-child(2) .categoria-arte { animation-delay: -1.5s; }
   .categorias li:nth-child(3) .categoria-arte { animation-delay: -3s; }
   .categorias li:nth-child(4) .categoria-arte { animation-delay: -4.5s; }
-  .faixa-shake { animation: flutuar 7s ease-in-out infinite alternate; }
-  .faixa-burger { animation: flutuar 9s ease-in-out -3s infinite alternate; }
-  .faixa-aneis { animation: flutuar 8s ease-in-out -5s infinite alternate-reverse; }
+  /* o boi come o burger: três mordidas, cada uma com um tranco da cabeça para a frente; no fim, lanche novo */
+  .boi-bicho { animation: boi-tranco 9s ease-in-out infinite; }
+  .boi-mordida-1 { animation: boi-mordida-1 9s var(--mola) infinite; }
+  .boi-mordida-2 { animation: boi-mordida-2 9s var(--mola) infinite; }
+  .boi-mordida-3 { animation: boi-mordida-3 9s var(--mola) infinite; }
+  .boi-lanche { animation: boi-lanche 9s var(--sair) infinite; }
+  .boi-focinho { animation: boi-mastigar 9s ease-in-out infinite; }
+  /* o relógio da vitrine: congela com o mouse em cima, com foco de teclado num burger, pausada ou fora da tela */
+  /* propriedades separadas: o atalho "animation" redefiniria o play-state e venceria a regra de pausa */
+  .vitrine.vista .vitrine-aba[aria-current] .vitrine-progresso { animation-name: progresso; animation-duration: 6.5s; animation-timing-function: linear; animation-fill-mode: forwards; }
+  .vitrine.pausada .vitrine-progresso, .vitrine:has(.vitrine-palco:hover, .vitrine-palco :focus-visible) .vitrine-progresso { animation-play-state: paused; }
   .status.aberto::before { animation: brilho 2.4s ease-in-out infinite; }
   html { scroll-behavior: smooth; }
   /* o que está fora da tela fica parado (interacoes.js marca a seção com .fora) */
@@ -530,6 +609,8 @@ html:not(.js) .opcao { pointer-events: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .painel-menu[open], .pm-item.novo, .opcao.adicionou .opcao-ok, .menu-botao.pulsou, .menu-solto .menu-botao { animation: none; }
+  /* a vitrine não troca sozinha e os burgers aparecem já abertos, sem deslizar */
+  .camada, .rotulo, .js .vitrine-slide, .js .vitrine-slide.ativo { transition: none; }
 }
 
 /* a refeição (percentuais do ciclo de 16 s) */
@@ -549,6 +630,14 @@ html:not(.js) .opcao { pointer-events: none; }
 @keyframes batata-1 { 0%, 54% { opacity: 1; translate: 0 0; } 58%, 92% { opacity: 0; translate: -6px -120px; } 97%, 100% { opacity: 1; translate: 0 0; } }
 @keyframes batata-2 { 0%, 60% { opacity: 1; translate: 0 0; } 64%, 92% { opacity: 0; translate: 4px -120px; } 97%, 100% { opacity: 1; translate: 0 0; } }
 @keyframes batata-3 { 0%, 66% { opacity: 1; translate: 0 0; } 70%, 92% { opacity: 0; translate: -3px -120px; } 97%, 100% { opacity: 1; translate: 0 0; } }
+/* a refeição do boi (percentuais do ciclo de 9 s) */
+@keyframes boi-tranco { 0%, 11%, 19%, 36%, 44%, 61%, 69%, 100% { translate: 0 0; } 15%, 40%, 65% { translate: -11px 3px; } }
+@keyframes boi-mordida-1 { 0%, 14% { transform: scale(0); } 16%, 88% { transform: scale(1); } 89%, 100% { transform: scale(0); } }
+@keyframes boi-mordida-2 { 0%, 39% { transform: scale(0); } 41%, 88% { transform: scale(1); } 89%, 100% { transform: scale(0); } }
+@keyframes boi-mordida-3 { 0%, 64% { transform: scale(0); } 66%, 88% { transform: scale(1); } 89%, 100% { transform: scale(0); } }
+@keyframes boi-mastigar { 0%, 17%, 23%, 29%, 42%, 48%, 54%, 67%, 73%, 79%, 100% { translate: 0 0; } 20%, 26%, 45%, 51%, 70%, 76% { translate: 0 4px; } }
+@keyframes boi-lanche { 0%, 85% { opacity: 1; transform: none; } 87.5% { opacity: 0; transform: none; } 89% { opacity: 0; transform: translateY(-160px); } 95%, 100% { opacity: 1; transform: none; } }
+@keyframes progresso { to { transform: scaleX(1); } }
 @keyframes cair { 0% { opacity: 0; transform: translateY(-140px); } 60% { opacity: 1; } 100% { transform: none; } }
 @keyframes rolar { from { opacity: 0; transform: rotate(-140deg) scale(.4); } }
 @keyframes aparecer { from { opacity: 0; transform: translateY(16px); } }
