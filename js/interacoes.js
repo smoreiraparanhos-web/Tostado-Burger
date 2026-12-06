@@ -69,3 +69,34 @@ export function iniciarVooParaSacola() {
     });
   });
 }
+
+// Cardápio fechado num <details>: o botão "Abrir o cardápio" é o próprio <summary> e funciona sem
+// JavaScript. Aqui só abrimos o cardápio quando alguém segue um link que aponta para ele
+// (Ver o cardápio, as categorias, os atalhos do menu, Ver os burgers) ou chega com o endereço
+// já apontando para um grupo (#bebidas). Quando o destino é um grupo lá dentro, a abertura é
+// instantânea: com a animação, a página ainda estaria curta e a rolagem pararia no meio do caminho.
+export function iniciarCardapio() {
+  const completo = document.getElementById('cardapio-completo');
+  if (!completo) return;
+  const secao = completo.closest('.cardapio');
+
+  function abrirPara(hash) {
+    const alvo = hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (!alvo || (alvo !== secao && !completo.contains(alvo)) || completo.open) return;
+    const dentro = completo.contains(alvo);
+    if (dentro) completo.classList.add('sem-animar');
+    completo.open = true;
+    if (dentro) requestAnimationFrame(() => requestAnimationFrame(() => completo.classList.remove('sem-animar')));
+  }
+
+  // fase de captura: abre antes de o navegador rolar até o destino do link
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href^="#"]');
+    if (link) abrirPara(link.getAttribute('href'));
+  }, true);
+  addEventListener('hashchange', () => abrirPara(location.hash));
+  if (location.hash) {
+    abrirPara(location.hash);
+    document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }
+}

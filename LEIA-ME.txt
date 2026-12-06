@@ -14,10 +14,13 @@ movimento, e nenhuma animação depende de rolar a página:
                   batatas que somem; então um lanche novo cai no lugar
   sempre ........ vapor, bolhas no copo, folhas balançando, ilustrações
                   flutuando devagar
-  burgers ....... o boi, de frente e de guardanapo, leva o burger à boca
-                  com as duas patas, morde três vezes, mói de bochecha cheia,
-                  engole, lambe o beiço, sobe um coração e é servido de novo
-                  (ciclo de 12 s)
+  a carne ...... o boi, de frente e de guardanapo, leva o burger à boca
+                  com as duas patas e inclina a cabeça para morder; morde
+                  três vezes, mastiga de boca fechada balançando a cabeça,
+                  engole, lambe o beiço, se sacode de alegria, sobe um
+                  coração e é servido de novo (ciclo de 12 s). O texto do
+                  selo "90 g" gira devagar
+  cardápio ...... fechado; ao abrir, desdobra (altura animada em CSS)
   vitrine ....... um burger por vez se desmonta em camadas com o nome de
                   cada ingrediente; troca sozinha a cada 6,5 s
   ao tocar ...... o botão de tamanho reage ao mouse (e a arte do cartão
@@ -27,10 +30,11 @@ Só o que é clicável reage ao mouse. O que está fora da tela fica pausado
 
 PÁGINA, DE CIMA PARA BAIXO
   abertura ..... só a marca grande, a promessa e "Ver o cardápio"
-  cardápio ..... com o aviso aberto/fechado no topo; o grupo Burgers abre
-                 com um cartão: 90 g de carne por disco e o boi comendo
+  a carne ...... o boi comendo, o selo "90 g" e o texto da carne
   vitrine ...... faixa escura: um burger por vez, camada por camada, com os
                  botões de pedir; sexta e sábado até 23h30 embaixo
+  cardápio ..... aviso aberto/fechado, as categorias e o cardápio fechado:
+                 "Abrir o cardápio" mostra todos os itens
   como pedir ... três passos; entrega no bairro e pagamento ficam no passo 2
   rodapé
 
@@ -41,6 +45,15 @@ foco de teclado num botão do burger, com o botão de pausa e fora da tela.
 Setas, abas e arrastar para o lado (celular) trocam na hora. Com "reduzir
 movimento", nada troca sozinho. Sem JavaScript, os cinco aparecem um
 embaixo do outro, já abertos.
+
+CARDÁPIO FECHADO
+É um <details>: o "Abrir o cardápio" é o <summary> e abre sem JavaScript;
+o Ctrl+F do navegador também abre sozinho quando acha algo lá dentro.
+js/interacoes.js (iniciarCardapio) abre o cardápio quando alguém segue um
+link para #cardapio ou para um grupo (#burgers, #bebidas...): botão da
+abertura, categorias, atalhos do menu, "Ver os burgers" e endereço com #.
+A contagem de itens e a faixa de preço do botão vêm do próprio cardápio
+no gerador: não precisa mudar à mão.
 
 O BOI
 Desenho e roteiro em tostado-v2-gerador/boi.py; aparência e tempos da
@@ -78,7 +91,7 @@ js/vitrine.js       troca dos burgers da vitrine
 fonts/  img/        fontes, grão kraft e imagem de compartilhamento 1200x630
 
 COMO MUDAR
-Cardápio e preços: index.html, seção "Cardápio". Cada opção é um botão com
+Cardápio e preços: index.html, seção "Cardápio" (dentro do <details>). Cada opção é um botão com
                    data-item, data-tamanho, data-tipo (acompanhamento,
                    sobremesa, bebida: troca o ícone na mensagem) e o preço
                    escrito nele, mais data-arte e data-vb (a miniatura no
