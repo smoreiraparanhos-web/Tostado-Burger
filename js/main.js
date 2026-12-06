@@ -1,9 +1,9 @@
 // Ponto de entrada: cada módulo cuida de uma parte da página.
-import { prepararLinksGerais } from './whatsapp.js?v=6';
-import { iniciarSacola } from './sacola.js?v=6';
-import { iniciarHorario } from './horario.js?v=6';
-import { iniciarMenu, iniciarPausaForaDaTela, iniciarVooParaSacola } from './interacoes.js?v=6';
-import { iniciarVitrine } from './vitrine.js?v=6';
+import { prepararLinksGerais } from './whatsapp.js?v=7';
+import { iniciarSacola } from './sacola.js?v=7';
+import { iniciarHorario } from './horario.js?v=7';
+import { iniciarMenu, iniciarPausaForaDaTela, iniciarVooParaSacola } from './interacoes.js?v=7';
+import { iniciarVitrine } from './vitrine.js?v=7';
 
 // Confirma ao script do <head> que os módulos carregaram. Sem isso, em 3 s ele tira a marca .js.
 document.documentElement.dataset.modulos = 'ok';

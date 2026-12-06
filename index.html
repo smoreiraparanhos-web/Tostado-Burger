@@ -21,12 +21,12 @@
   <link rel="preload" as="font" type="font/woff2" href="fonts/fraunces.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/outfit.woff2" crossorigin>
   <!-- ?v=: aumente o número sempre que mudar o CSS ou o JS (e nos imports de js/main.js) -->
-  <link rel="stylesheet" href="css/style.css?v=6">
-  <link rel="modulepreload" href="js/whatsapp.js?v=6">
-  <link rel="modulepreload" href="js/sacola.js?v=6">
-  <link rel="modulepreload" href="js/horario.js?v=6">
-  <link rel="modulepreload" href="js/interacoes.js?v=6">
-  <link rel="modulepreload" href="js/vitrine.js?v=6">
+  <link rel="stylesheet" href="css/style.css?v=7">
+  <link rel="modulepreload" href="js/whatsapp.js?v=7">
+  <link rel="modulepreload" href="js/sacola.js?v=7">
+  <link rel="modulepreload" href="js/horario.js?v=7">
+  <link rel="modulepreload" href="js/interacoes.js?v=7">
+  <link rel="modulepreload" href="js/vitrine.js?v=7">
   <!-- marca que o JavaScript roda; se os módulos não confirmarem em 3 s, tira a marca e tudo aparece sem animação -->
   <script>var h=document.documentElement;h.classList.add('js');setTimeout(function(){if(!h.hasAttribute('data-modulos'))h.classList.remove('js')},3000)</script>
   <script type="application/ld+json">
@@ -173,52 +173,82 @@
       <nav class="categorias-nav" aria-label="Partes do cardápio"><ul class="categorias"><li><a class="categoria" href="#burgers"><span class="categoria-circulo"><svg class="categoria-arte" viewBox="-210 -150 420 320" aria-hidden="true" focusable="false"><use href="#b-classico"/></svg></span><span class="categoria-nome">Burgers</span><span class="categoria-ir">Ver opções <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg></span></a></li><li><a class="categoria" href="#acompanhamentos"><span class="categoria-circulo"><svg class="categoria-arte" viewBox="-110 -170 220 320" aria-hidden="true" focusable="false"><use href="#i-fritas"/></svg></span><span class="categoria-nome">Acompanhamentos</span><span class="categoria-ir">Ver opções <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg></span></a></li><li><a class="categoria" href="#sobremesas"><span class="categoria-circulo"><svg class="categoria-arte" viewBox="-110 -170 220 320" aria-hidden="true" focusable="false"><use href="#i-shake"/></svg></span><span class="categoria-nome">Sobremesas</span><span class="categoria-ir">Ver opções <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg></span></a></li><li><a class="categoria" href="#bebidas"><span class="categoria-circulo"><svg class="categoria-arte" viewBox="-110 -170 220 320" aria-hidden="true" focusable="false"><use href="#i-copo"/></svg></span><span class="categoria-nome">Bebidas</span><span class="categoria-ir">Ver opções <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg></span></a></li></ul></nav>
       
       <div class="grupo grupo-burgers" id="burgers">
-        <div class="burgers-cabeca">
+        <h3 class="grupo-titulo">Burgers</h3>
+        <div class="burgers-destaque">
           <div class="burgers-texto">
-            <h3 class="grupo-titulo">Burgers</h3>
-            <p class="burgers-legenda"><strong>90 g</strong> de carne fresca por disco, prensada na chapa até a crosta; por dentro, continua suculenta.</p>
+            <p class="burgers-numero"><strong>90 g</strong><span>de carne fresca por disco</span></p>
+            <p class="burgers-legenda">Prensada na chapa até a crosta; por dentro, continua suculenta.</p>
           </div>
-          <svg class="boi" viewBox="0 0 420 360" aria-hidden="true" focusable="false">
+          <div class="burgers-cena">
+            <p class="rabisco">O boi aprova!<svg class="rabisco-tracos" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 30 14 18M18 34l4-16M30 30l6-10"/></svg></p>
+            <svg class="boi" viewBox="0 0 470 392" aria-hidden="true" focusable="false">
   <defs>
-    <mask id="boi-mordida" maskUnits="userSpaceOnUse" x="-260" y="-220" width="520" height="440"><rect x="-260" y="-220" width="520" height="440" fill="#fff"/><g class="boi-mordida boi-mordida-1"><circle cx="225" cy="-118" r="46"/><circle cx="203" cy="-62" r="46"/><circle cx="225" cy="-6" r="46"/><circle cx="203" cy="50" r="46"/><circle cx="225" cy="106" r="46"/><circle cx="203" cy="160" r="46"/></g><g class="boi-mordida boi-mordida-2"><circle cx="150" cy="-140" r="46"/><circle cx="128" cy="-90" r="46"/><circle cx="150" cy="-34" r="46"/><circle cx="128" cy="22" r="46"/><circle cx="150" cy="78" r="46"/><circle cx="128" cy="134" r="46"/></g><g class="boi-mordida boi-mordida-3"><circle cx="75" cy="-118" r="46"/><circle cx="53" cy="-62" r="46"/><circle cx="75" cy="-6" r="46"/><circle cx="53" cy="50" r="46"/><circle cx="75" cy="106" r="46"/><circle cx="53" cy="160" r="46"/></g></mask>
-    <pattern id="boi-xadrez" width="56" height="28" patternUnits="userSpaceOnUse"><rect width="56" height="28" fill="#fbf4e6"/><rect width="28" height="14" fill="#c8402c"/><rect x="28" y="14" width="28" height="14" fill="#c8402c"/></pattern>
+    <mask id="boi-mordidas" maskUnits="userSpaceOnUse" x="90" y="150" width="140" height="120">
+  <rect x="90" y="150" width="140" height="120" fill="#fff"/>
+  <g class="boi-mordida boi-mordida-1"><circle cx="190" cy="160" r="13"/><circle cx="199" cy="175" r="13"/><circle cx="190" cy="190" r="13"/><circle cx="199" cy="205" r="13"/><circle cx="190" cy="220" r="13"/><circle cx="199" cy="235" r="13"/><circle cx="190" cy="250" r="13"/><circle cx="199" cy="265" r="13"/><rect x="190" y="150" width="40" height="120"/></g>
+  <g class="boi-mordida boi-mordida-2"><circle cx="158" cy="160" r="13"/><circle cx="167" cy="175" r="13"/><circle cx="158" cy="190" r="13"/><circle cx="167" cy="205" r="13"/><circle cx="158" cy="220" r="13"/><circle cx="167" cy="235" r="13"/><circle cx="158" cy="250" r="13"/><circle cx="167" cy="265" r="13"/><rect x="158" y="150" width="72" height="120"/></g>
+</mask>
+    <pattern id="boi-xadrez" width="64" height="32" patternUnits="userSpaceOnUse"><rect width="64" height="32" fill="#fbf4e6"/><rect width="32" height="16" fill="#c8402c"/><rect x="32" y="16" width="32" height="16" fill="#c8402c"/></pattern>
+    <clipPath id="boi-olho-perto"><circle cx="258" cy="114" r="27"/></clipPath>
+    <clipPath id="boi-olho-longe"><circle cx="326" cy="104" r="24"/></clipPath>
   </defs>
-  <g class="boi-bicho">
-    <!-- corpo e guardanapo -->
-    <path class="boi-pelo" d="M92 330C96 280 120 246 160 236H244C290 246 318 280 324 330Z"/>
-    <path class="boi-guardanapo" d="M156 240C176 250 236 250 258 240L232 318C222 326 194 326 184 318Z"/>
-    <path class="boi-guardanapo" d="M188 246C176 232 160 230 150 238C160 246 176 250 188 246ZM226 246C238 232 254 230 264 238C254 246 238 250 226 246Z"/>
-    <path class="boi-dobra" d="M196 262C200 280 204 296 206 312M218 262C216 280 214 296 212 312"/>
-    <!-- cabeça -->
-    <g class="boi-cabeca">
-      <path class="boi-pelo" d="M126 100C96 84 74 92 64 108C82 118 106 120 128 114Z"/>
-      <path class="boi-pelo" d="M290 96C320 78 344 86 356 102C338 114 312 116 290 110Z"/>
-      <path class="boi-orelha" d="M120 104C100 96 86 100 80 108C92 113 106 114 120 112Z M296 100C316 90 332 94 340 102C328 108 312 110 296 108Z"/>
-      <path class="boi-chifre" d="M150 64C142 46 146 32 156 24C158 38 164 50 172 58Z M268 58C276 44 274 30 266 20C262 34 256 46 246 54Z"/>
-      <path class="boi-pelo" d="M210 40C268 40 300 80 298 128C296 168 280 188 262 200H158C138 188 122 168 120 128C118 80 152 40 210 40Z"/>
-      <path class="boi-topete" d="M184 50C178 30 190 18 204 14C200 26 204 34 212 40C214 26 226 18 240 20C230 28 228 40 232 52Z"/>
-      <!-- olhos arregalados, de olho no lanche -->
-      <circle class="boi-olho" cx="174" cy="112" r="30"/>
-      <circle class="boi-olho" cx="248" cy="110" r="34"/>
-      <circle class="boi-pupila" cx="162" cy="124" r="7"/>
-      <circle class="boi-pupila" cx="234" cy="124" r="7.5"/>
-      <path class="boi-sobrancelha" d="M146 72C158 64 176 64 188 70M226 66C240 58 260 58 272 66"/>
-      <!-- focinho: mastiga -->
-      <g class="boi-focinho">
-        <ellipse class="boi-focinho-cor" cx="210" cy="198" rx="80" ry="52"/>
-        <ellipse class="boi-narina" cx="182" cy="186" rx="9" ry="12" transform="rotate(-14 182 186)"/>
-        <ellipse class="boi-narina" cx="238" cy="186" rx="9" ry="12" transform="rotate(14 238 186)"/>
-        <path class="boi-boca" d="M176 222C196 234 226 234 246 220"/>
-      </g>
-    </g>
-    <!-- a pata que segura o lanche -->
-    <path class="boi-pelo" d="M104 334C102 306 108 284 120 266C132 260 150 262 158 270C150 290 148 310 150 334Z"/>
-    <path class="boi-casco" d="M116 270C114 256 126 248 140 248C154 248 164 258 160 272C148 266 130 266 116 270Z"/>
+
+  <!-- corpo e guardanapo -->
+  <path class="boi-pelo" d="M196 344C200 286 238 240 290 232H336C392 244 424 292 430 344Z"/>
+  <path class="boi-guardanapo" d="M262 238C286 247 330 247 352 238L317 318C309 327 295 327 288 318Z"/>
+  <path class="boi-guardanapo" d="M350 238C362 225 380 227 386 236C376 245 361 247 350 238Z"/>
+  <path class="boi-dobra" d="M290 256C296 276 300 294 302 312M322 256C318 276 314 294 310 312"/>
+
+  <!-- cabeça: orelhas e chifres atrás do crânio -->
+  <g class="boi-orelha-perto"><path class="boi-pelo" d="M234 92C208 75 184 77 170 88C186 103 212 108 236 104Z"/><path class="boi-orelha-dentro" d="M226 95C208 87 192 87 184 91C196 99 212 101 228 100Z"/></g>
+  <g class="boi-orelha-longe"><path class="boi-pelo" d="M376 92C402 73 428 75 442 87C426 103 398 107 378 104Z"/><path class="boi-orelha-dentro" d="M384 95C402 85 420 85 430 89C418 98 400 101 386 100Z"/></g>
+  <path class="boi-chifre" d="M246 66C232 50 232 34 242 22C246 38 254 50 268 56Z M334 52C344 38 344 22 336 12C330 28 322 40 310 46Z"/>
+  <path class="boi-pelo" d="M296 46C352 46 390 88 388 144C386 190 364 220 328 232H252C226 220 216 190 218 160C222 96 248 46 296 46Z"/>
+  <path class="boi-topete" d="M276 54C270 34 282 22 296 18C292 30 296 38 304 44C306 30 318 22 332 24C322 32 320 44 324 56Z"/>
+
+  <!-- olhos: pálpebras descem para piscar e para fechar de satisfeito -->
+  <circle class="boi-olho" cx="258" cy="114" r="27"/>
+  <circle class="boi-olho" cx="326" cy="104" r="24"/>
+  <g class="boi-pupilas"><circle cx="249" cy="123" r="8"/><circle cx="318" cy="113" r="7"/><circle class="boi-brilho" cx="252" cy="119" r="2.4"/><circle class="boi-brilho" cx="321" cy="109" r="2.2"/></g>
+  <g clip-path="url(#boi-olho-perto)"><rect class="boi-palpebra" x="230" y="86" width="56" height="56"/></g>
+  <g clip-path="url(#boi-olho-longe)"><rect class="boi-palpebra" x="301" y="79" width="50" height="50"/></g>
+  <circle class="boi-olho-borda" cx="258" cy="114" r="27"/>
+  <circle class="boi-olho-borda" cx="326" cy="104" r="24"/>
+  <path class="boi-satisfeito" d="M240 118C250 126 266 126 276 118M310 108C318 115 334 115 342 108"/>
+  <path class="boi-sobrancelha" d="M234 80C246 71 264 71 276 77M308 70C320 62 340 62 350 70"/>
+
+  <!-- bochecha: fica atrás do focinho e estufa para fora pela lateral do rosto -->
+  <ellipse class="boi-bochecha" cx="284" cy="200" rx="30" ry="28"/>
+  <!-- boca: interior, lanche, maxilar e focinho, nessa ordem -->
+  <path class="boi-boca-dentro" d="M152 212L276 214C270 232 250 246 214 248C184 248 160 238 152 212Z"/>
+  <ellipse class="boi-lingua" cx="206" cy="232" rx="32" ry="10"/>
+  <g class="boi-giro"><g class="boi-lanche"><g mask="url(#boi-mordidas)"><path class="b-pao" d="M112 236H208C210 248 200 256 188 256H132C120 256 110 248 112 236Z"/>
+<path class="b-carne" d="M108 223C108 217 112 214 118 214H202C208 214 212 217 212 223C212 231 208 236 202 236H118C112 236 108 231 108 223Z"/>
+<path class="b-queijo" d="M108 213H212L206 222 197 216 188 228 178 216 166 225 154 216 142 227 130 216 118 223Z"/>
+<path class="b-alface" d="M104 211Q112 203 120 210T136 210T152 210T168 210T184 210T200 210T216 211L212 215H108Z"/>
+<path class="b-pao" d="M110 210C110 180 132 164 160 164C188 164 210 180 210 210Z"/>
+<g class="b-gergelim"><ellipse cx="138" cy="186" rx="3.2" ry="1.8" transform="rotate(-20 138 186)"/><ellipse cx="154" cy="176" rx="3.2" ry="1.8" transform="rotate(10 154 176)"/><ellipse cx="172" cy="178" rx="3.2" ry="1.8" transform="rotate(-8 172 178)"/><ellipse cx="188" cy="188" rx="3.2" ry="1.8" transform="rotate(18 188 188)"/><ellipse cx="160" cy="192" rx="3.2" ry="1.8" transform="rotate(-14 160 192)"/><ellipse cx="126" cy="198" rx="3.2" ry="1.8" transform="rotate(26 126 198)"/><ellipse cx="196" cy="200" rx="3.2" ry="1.8" transform="rotate(-24 196 200)"/></g></g></g></g>
+  <g class="boi-maxilar">
+    <path class="boi-dente" d="M160 205H170V216H160ZM172 205H182V216H172ZM184 205H194V216H184Z"/>
+    <path class="boi-focinho-cor" d="M150 212L276 214C272 237 252 254 216 255C182 256 156 242 150 212Z"/>
   </g>
-  <g transform="translate(142 208) scale(.27)"><g class="boi-lanche" mask="url(#boi-mordida)"><path d="M-168 110H168C172 138 146 150 120 150H-120C-146 150 -172 138 -168 110Z" fill="url(#g-pao)"/><path d="M-154 115H154" stroke="#fbe0b0" stroke-width="5" stroke-linecap="round" opacity=".55"/><g filter="url(#f-borda)"><path d="M-178 92C-182 80 -162 79 -138 82C-60 76 60 76 138 82C174 79 182 80 178 92C184 104 174 116 144 116C60 122 -60 122 -144 116C-174 116 -184 104 -178 92Z" fill="url(#g-carne)" filter="url(#f-crosta)"/></g><path d="M-140 91q14 -4 26 0" stroke="#2a1206" stroke-width="3" stroke-linecap="round" opacity=".45" fill="none"/><path d="M-94 91q14 -4 26 0" stroke="#2a1206" stroke-width="3" stroke-linecap="round" opacity=".45" fill="none"/><path d="M-48 91q14 -4 26 0" stroke="#2a1206" stroke-width="3" stroke-linecap="round" opacity=".45" fill="none"/><path d="M-2 91q14 -4 26 0" stroke="#2a1206" stroke-width="3" stroke-linecap="round" opacity=".45" fill="none"/><path d="M44 91q14 -4 26 0" stroke="#2a1206" stroke-width="3" stroke-linecap="round" opacity=".45" fill="none"/><path d="M90 91q14 -4 26 0" stroke="#2a1206" stroke-width="3" stroke-linecap="round" opacity=".45" fill="none"/><path d="M136 91q14 -4 26 0" stroke="#2a1206" stroke-width="3" stroke-linecap="round" opacity=".45" fill="none"/><circle cx="-150" cy="101" r="2.2" fill="#a5582a" opacity=".7"/><circle cx="-127" cy="97" r="2.2" fill="#a5582a" opacity=".7"/><circle cx="-104" cy="104" r="2.2" fill="#a5582a" opacity=".7"/><circle cx="-81" cy="100" r="2.2" fill="#a5582a" opacity=".7"/><circle cx="-58" cy="96" r="2.2" fill="#a5582a" opacity=".7"/><circle cx="-35" cy="103" r="2.2" fill="#a5582a" opacity=".7"/><circle cx="-12" cy="99" r="2.2" fill="#a5582a" opacity=".7"/><circle cx="11" cy="95" r="2.2" fill="#a5582a" opacity=".7"/><circle cx="34" cy="102" r="2.2" fill="#a5582a" opacity=".7"/><circle cx="57" cy="98" r="2.2" fill="#a5582a" opacity=".7"/><circle cx="80" cy="105" r="2.2" fill="#a5582a" opacity=".7"/><circle cx="103" cy="101" r="2.2" fill="#a5582a" opacity=".7"/><circle cx="126" cy="97" r="2.2" fill="#a5582a" opacity=".7"/><circle cx="149" cy="104" r="2.2" fill="#a5582a" opacity=".7"/><path d="M-174 76Q0 68 174 76L164 86H-164ZM-148 85C-142 92.4 -140 102 -128 102C-116 102 -114 92.4 -108 85ZM-82 85C-76 95.6 -74 110 -62 110C-50 110 -48 95.6 -42 85ZM-14 85C-8 90.8 -6 98 6 98C18 98 20 90.8 26 85ZM54 85C60 94.0 62 106 74 106C86 106 88 94.0 94 85ZM112 85C118 91.6 120 100 132 100C144 100 146 91.6 152 85Z" fill="url(#g-queijo)"/><path d="M-158 77Q0 71 158 77" stroke="#fff1b8" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/><path d="M-152 80Q-130 60 -108 80" stroke="#f3e7f0" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-152 80Q-130 60 -108 80" stroke="#b06aa4" stroke-width="1.6" fill="none"/><path d="M-100 80Q-78 60 -56 80" stroke="#f3e7f0" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-100 80Q-78 60 -56 80" stroke="#b06aa4" stroke-width="1.6" fill="none"/><path d="M-48 80Q-26 60 -4 80" stroke="#f3e7f0" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-48 80Q-26 60 -4 80" stroke="#b06aa4" stroke-width="1.6" fill="none"/><path d="M4 80Q26 60 48 80" stroke="#f3e7f0" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M4 80Q26 60 48 80" stroke="#b06aa4" stroke-width="1.6" fill="none"/><path d="M56 80Q78 60 100 80" stroke="#f3e7f0" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M56 80Q78 60 100 80" stroke="#b06aa4" stroke-width="1.6" fill="none"/><path d="M108 80Q130 60 152 80" stroke="#f3e7f0" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M108 80Q130 60 152 80" stroke="#b06aa4" stroke-width="1.6" fill="none"/><path d="M-158 60C-158 -31.83999999999999 -92 -52 0 -52C92 -52 158 -31.83999999999999 158 60C158 66 148 68 136 68H-136C-148 68 -158 66 -158 60Z" fill="url(#g-pao-topo)"/><path d="M-110 -2C-96 -32 -60 -46 -20 -48" stroke="#fff1c7" stroke-width="9" stroke-linecap="round" fill="none" opacity=".55"/><ellipse cx="-100" cy="-10" rx="6" ry="3" fill="#fff4dc" transform="rotate(-30 -100 -10)"/><ellipse cx="-60" cy="-36" rx="6" ry="3" fill="#fff4dc" transform="rotate(15 -60 -36)"/><ellipse cx="-18" cy="-44" rx="6" ry="3" fill="#fff4dc" transform="rotate(-10 -18 -44)"/><ellipse cx="24" cy="-40" rx="6" ry="3" fill="#fff4dc" transform="rotate(25 24 -40)"/><ellipse cx="66" cy="-28" rx="6" ry="3" fill="#fff4dc" transform="rotate(-20 66 -28)"/><ellipse cx="104" cy="-4" rx="6" ry="3" fill="#fff4dc" transform="rotate(30 104 -4)"/><ellipse cx="-128" cy="20" rx="6" ry="3" fill="#fff4dc" transform="rotate(40 -128 20)"/><ellipse cx="128" cy="24" rx="6" ry="3" fill="#fff4dc" transform="rotate(-35 128 24)"/><ellipse cx="-74" cy="12" rx="6" ry="3" fill="#fff4dc" transform="rotate(5 -74 12)"/><ellipse cx="-28" cy="-4" rx="6" ry="3" fill="#fff4dc" transform="rotate(-25 -28 -4)"/><ellipse cx="16" cy="2" rx="6" ry="3" fill="#fff4dc" transform="rotate(10 16 2)"/><ellipse cx="58" cy="10" rx="6" ry="3" fill="#fff4dc" transform="rotate(-15 58 10)"/><ellipse cx="92" cy="30" rx="6" ry="3" fill="#fff4dc" transform="rotate(20 92 30)"/><ellipse cx="-46" cy="-24" rx="6" ry="3" fill="#fff4dc" transform="rotate(35 -46 -24)"/></g></g>
+  <path class="boi-focinho-cor" d="M268 140C240 127 186 129 162 149C146 163 143 195 150 213L278 215C288 190 287 156 268 140Z"/>
+  <ellipse class="boi-narina" cx="171" cy="170" rx="7" ry="9.5" transform="rotate(-22 171 170)"/>
+  <ellipse class="boi-narina" cx="201" cy="163" rx="6" ry="8.5" transform="rotate(-8 201 163)"/>
+  <path class="boi-boca-linha" d="M150 213C190 222 240 219 278 215"/>
+  <path class="boi-lingua-fora" d="M156 214C142 213 134 222 138 231C142 239 156 237 162 226Z"/>
+  <g class="boi-migalhas"><circle cx="156" cy="226" r="4"/><circle cx="160" cy="232" r="3"/><circle cx="152" cy="230" r="3.4"/></g>
+
+  <!-- a pata: casco fendido, antebraço apoiado na mesa (gira no cotovelo junto com o lanche) -->
+  <g class="boi-giro boi-braco">
+    <path class="boi-pelo" d="M150 270C150 296 158 318 166 342H200C192 316 180 294 176 270Z"/>
+    <path class="boi-casco" d="M146 274C141 260 147 252 158 252L159 272ZM161 272L162 252C173 252 179 260 174 274Z"/>
+  </g>
+
   <!-- mesa com toalha xadrez -->
-  <path class="boi-mesa" d="M4 316H416C419 316 420 318 420 320V350C420 356 416 360 410 360H10C4 360 0 356 0 350V320C0 318 1 316 4 316Z" fill="url(#boi-xadrez)"/>
+  <path class="boi-mesa" d="M24 336H446C450 336 452 338 452 342V378C452 386 446 392 438 392H32C24 392 18 386 18 378V342C18 338 20 336 24 336Z"/>
 </svg>
+          </div>
         </div>
         <ul class="cartoes">
           <li class="cartao cartao-destaque">
@@ -538,6 +568,6 @@
     </div>
   </dialog>
 
-  <script src="js/main.js?v=6" type="module"></script>
+  <script src="js/main.js?v=7" type="module"></script>
 </body>
 </html>
