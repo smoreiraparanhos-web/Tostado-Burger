@@ -145,6 +145,12 @@ section > * { max-width: var(--largura); margin-inline: auto; }
 .vapor { position: absolute; left: 32%; top: 10%; display: flex; gap: 14%; width: 36%; }
 .vapor span { width: 26%; aspect-ratio: 1 / 2.4; border-radius: 50%; background: radial-gradient(ellipse, rgba(255, 255, 255, .85), transparent 68%); filter: blur(6px); opacity: 0; }
 
+/* a refeição da abertura: no estado parado o lanche está inteiro (mordidas com escala zero) */
+.mordida { transform: scale(0); transform-box: fill-box; transform-origin: 0% 50%; }
+.migalha { opacity: 0; }
+.canudo-gole { opacity: 0; }
+.nhac { position: absolute; left: 5%; top: 20%; margin: 0; font-family: var(--mao); font-weight: 700; font-size: clamp(1.6rem, 2.8vw, 2.3rem); color: var(--cafe); rotate: -12deg; opacity: 0; pointer-events: none; }
+
 .garantias { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .garantias li { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.2rem; border-radius: 20px; background: var(--papel); box-shadow: var(--sombra); font-size: .95rem; line-height: 1.35; color: var(--cafe-2); }
 .garantias .icone { width: 46px; height: 46px; padding: 11px; border-radius: 50%; background: var(--pessego); color: var(--ambar-texto); }
@@ -397,6 +403,22 @@ html:not(.js) .opcao { pointer-events: none; }
   .rabisco { animation: rabiscar .6s var(--mola) 1.5s both, balancar 5s ease-in-out 2.2s infinite alternate; }
   .arte-tomate { animation: quicar 1s var(--mola) 1.3s both; }
 
+
+  /* depois de montado, o lanche é comido: duas mordidas, um gole de refri, três batatas.
+     Ciclo de 16 s que começa quando a montagem termina; no fim um lanche novo cai no lugar. */
+  .mordida-1 { animation: morder-1 16s var(--mola) 2.6s infinite; }
+  .mordida-2 { animation: morder-2 16s var(--mola) 2.6s infinite; }
+  .nhac { animation: nhac 16s ease-out 2.6s infinite; }
+  .migalha { animation: migalhas 16s ease-in 2.6s infinite; }
+  .migalha:nth-child(2) { animation-delay: 2.7s; } .migalha:nth-child(3) { animation-delay: 2.8s; }
+  .migalha:nth-child(4) { animation-delay: 2.65s; } .migalha:nth-child(5) { animation-delay: 2.75s; }
+  .burger-corpo { animation: lanche-novo 16s var(--sair) 2.6s infinite; }
+  .refri-nivel { animation: gole 16s ease-in-out 2.6s infinite; }
+  .canudo-gole { animation: canudo 16s ease-in-out 2.6s infinite; }
+  .arte-fritas .batata:nth-of-type(2) { animation: batata-1 16s var(--sair) 2.6s infinite; }
+  .arte-fritas .batata:nth-of-type(4) { animation: batata-2 16s var(--sair) 2.6s infinite; }
+  .arte-fritas .batata:nth-of-type(6) { animation: batata-3 16s var(--sair) 2.6s infinite; }
+
   /* sempre: o que está quente solta vapor, o copo borbulha, as folhas balançam */
   .vapor span { animation: vapor 4.5s ease-in 1.6s infinite; }
   .vapor span:nth-child(2) { animation-delay: 3.1s; }
@@ -422,6 +444,24 @@ html:not(.js) .opcao { pointer-events: none; }
   html { scroll-behavior: auto; }
   .sacola-barra, .sacola[open], .sacola-item, .opcao[data-qtd]::after, .sacola-barra.pulsou .sacola-abrir { animation: none; }
 }
+
+/* a refeição (percentuais do ciclo de 16 s) */
+@keyframes morder-1 { 0%, 6% { transform: scale(0); } 9%, 90% { transform: scale(1); } 91%, 100% { transform: scale(0); } }
+@keyframes morder-2 { 0%, 18% { transform: scale(0); } 21%, 90% { transform: scale(1); } 91%, 100% { transform: scale(0); } }
+@keyframes nhac {
+  0%, 6% { opacity: 0; transform: scale(.4); } 8% { opacity: 1; transform: scale(1.1); } 12% { opacity: 0; transform: translateY(-14px); }
+  18% { opacity: 0; transform: scale(.4); } 20% { opacity: 1; transform: scale(1.1); } 24%, 100% { opacity: 0; transform: translateY(-14px); }
+}
+@keyframes migalhas {
+  0%, 7% { opacity: 0; transform: translate(0, 0); } 8% { opacity: 1; } 14% { opacity: 0; transform: translate(-14px, 90px); }
+  19% { opacity: 0; transform: translate(0, 0); } 20% { opacity: 1; } 26%, 100% { opacity: 0; transform: translate(-24px, 100px); }
+}
+@keyframes lanche-novo { 0%, 89% { opacity: 1; transform: none; } 90.5% { opacity: 0; transform: none; } 91.5% { opacity: 0; transform: translateY(-60px); } 96%, 100% { opacity: 1; transform: none; } }
+@keyframes gole { 0%, 32% { transform: none; } 46%, 90% { transform: translateY(78px); } 98%, 100% { transform: none; } }
+@keyframes canudo { 0%, 31% { opacity: 0; } 33%, 45% { opacity: 1; } 47%, 100% { opacity: 0; } }
+@keyframes batata-1 { 0%, 54% { opacity: 1; translate: 0 0; } 58%, 92% { opacity: 0; translate: -6px -120px; } 97%, 100% { opacity: 1; translate: 0 0; } }
+@keyframes batata-2 { 0%, 60% { opacity: 1; translate: 0 0; } 64%, 92% { opacity: 0; translate: 4px -120px; } 97%, 100% { opacity: 1; translate: 0 0; } }
+@keyframes batata-3 { 0%, 66% { opacity: 1; translate: 0 0; } 70%, 92% { opacity: 0; translate: -3px -120px; } 97%, 100% { opacity: 1; translate: 0 0; } }
 @keyframes cair { 0% { opacity: 0; transform: translateY(-140px); } 60% { opacity: 1; } 100% { transform: none; } }
 @keyframes aparecer { from { opacity: 0; transform: translateY(16px); } }
 @keyframes crescer { from { opacity: 0; transform: scale(.7) rotate(-12deg); } }
