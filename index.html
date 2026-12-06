@@ -21,12 +21,12 @@
   <link rel="preload" as="font" type="font/woff2" href="fonts/fraunces.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/outfit.woff2" crossorigin>
   <!-- ?v=: aumente o número sempre que mudar o CSS ou o JS (e nos imports de js/main.js) -->
-  <link rel="stylesheet" href="css/style.css?v=7">
-  <link rel="modulepreload" href="js/whatsapp.js?v=7">
-  <link rel="modulepreload" href="js/sacola.js?v=7">
-  <link rel="modulepreload" href="js/horario.js?v=7">
-  <link rel="modulepreload" href="js/interacoes.js?v=7">
-  <link rel="modulepreload" href="js/vitrine.js?v=7">
+  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="modulepreload" href="js/whatsapp.js?v=8">
+  <link rel="modulepreload" href="js/sacola.js?v=8">
+  <link rel="modulepreload" href="js/horario.js?v=8">
+  <link rel="modulepreload" href="js/interacoes.js?v=8">
+  <link rel="modulepreload" href="js/vitrine.js?v=8">
   <!-- marca que o JavaScript roda; se os módulos não confirmarem em 3 s, tira a marca e tudo aparece sem animação -->
   <script>var h=document.documentElement;h.classList.add('js');setTimeout(function(){if(!h.hasAttribute('data-modulos'))h.classList.remove('js')},3000)</script>
   <script type="application/ld+json">
@@ -181,72 +181,82 @@
           </div>
           <div class="burgers-cena">
             <p class="rabisco">O boi aprova!<svg class="rabisco-tracos" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 30 14 18M18 34l4-16M30 30l6-10"/></svg></p>
-            <svg class="boi" viewBox="0 0 470 392" aria-hidden="true" focusable="false">
+            <svg class="boi" viewBox="70 0 440 392" aria-hidden="true" focusable="false">
   <defs>
-    <mask id="boi-mordidas" maskUnits="userSpaceOnUse" x="90" y="150" width="140" height="120">
-  <rect x="90" y="150" width="140" height="120" fill="#fff"/>
-  <g class="boi-mordida boi-mordida-1"><circle cx="190" cy="160" r="13"/><circle cx="199" cy="175" r="13"/><circle cx="190" cy="190" r="13"/><circle cx="199" cy="205" r="13"/><circle cx="190" cy="220" r="13"/><circle cx="199" cy="235" r="13"/><circle cx="190" cy="250" r="13"/><circle cx="199" cy="265" r="13"/><rect x="190" y="150" width="40" height="120"/></g>
-  <g class="boi-mordida boi-mordida-2"><circle cx="158" cy="160" r="13"/><circle cx="167" cy="175" r="13"/><circle cx="158" cy="190" r="13"/><circle cx="167" cy="205" r="13"/><circle cx="158" cy="220" r="13"/><circle cx="167" cy="235" r="13"/><circle cx="158" cy="250" r="13"/><circle cx="167" cy="265" r="13"/><rect x="158" y="150" width="72" height="120"/></g>
+    <mask id="boi-mordidas" maskUnits="userSpaceOnUse" x="-80" y="-130" width="160" height="190">
+  <rect x="-80" y="-130" width="160" height="190" fill="#fff"/>
+  <g class="boi-mordida boi-mordida-1"><circle cx="0" cy="-70" r="42"/><circle cx="36.4" cy="-49.0" r="7.5"/><circle cx="29.7" cy="-40.3" r="7.5"/><circle cx="21.0" cy="-33.6" r="7.5"/><circle cx="10.9" cy="-29.4" r="7.5"/><circle cx="0.0" cy="-28.0" r="7.5"/><circle cx="-10.9" cy="-29.4" r="7.5"/><circle cx="-21.0" cy="-33.6" r="7.5"/><circle cx="-29.7" cy="-40.3" r="7.5"/><circle cx="-36.4" cy="-49.0" r="7.5"/></g>
+  <g class="boi-mordida boi-mordida-2"><circle cx="0" cy="-62" r="56"/><circle cx="48.5" cy="-34.0" r="7.5"/><circle cx="39.6" cy="-22.4" r="7.5"/><circle cx="28.0" cy="-13.5" r="7.5"/><circle cx="14.5" cy="-7.9" r="7.5"/><circle cx="0.0" cy="-6.0" r="7.5"/><circle cx="-14.5" cy="-7.9" r="7.5"/><circle cx="-28.0" cy="-13.5" r="7.5"/><circle cx="-39.6" cy="-22.4" r="7.5"/><circle cx="-48.5" cy="-34.0" r="7.5"/></g>
 </mask>
     <pattern id="boi-xadrez" width="64" height="32" patternUnits="userSpaceOnUse"><rect width="64" height="32" fill="#fbf4e6"/><rect width="32" height="16" fill="#c8402c"/><rect x="32" y="16" width="32" height="16" fill="#c8402c"/></pattern>
-    <clipPath id="boi-olho-perto"><circle cx="258" cy="114" r="27"/></clipPath>
-    <clipPath id="boi-olho-longe"><circle cx="326" cy="104" r="24"/></clipPath>
+    <clipPath id="boi-olho-e"><circle cx="254" cy="112" r="28"/></clipPath>
+    <clipPath id="boi-olho-d"><circle cx="326" cy="112" r="28"/></clipPath>
   </defs>
 
   <!-- corpo e guardanapo -->
-  <path class="boi-pelo" d="M196 344C200 286 238 240 290 232H336C392 244 424 292 430 344Z"/>
-  <path class="boi-guardanapo" d="M262 238C286 247 330 247 352 238L317 318C309 327 295 327 288 318Z"/>
-  <path class="boi-guardanapo" d="M350 238C362 225 380 227 386 236C376 245 361 247 350 238Z"/>
-  <path class="boi-dobra" d="M290 256C296 276 300 294 302 312M322 256C318 276 314 294 310 312"/>
+  <path class="boi-pelo" d="M140 350C146 292 196 254 252 248H328C384 254 434 292 440 350Z"/>
+  <path class="boi-guardanapo" d="M240 250C262 264 318 264 340 250L306 334C298 343 282 343 274 334Z"/>
+  <path class="boi-guardanapo" d="M244 252C232 238 214 238 204 246C214 256 232 258 244 252Z"/><path class="boi-guardanapo" d="M 336 252 C 348 238 366 238 376 246 C 366 256 348 258 336 252 Z"/>
+  <path class="boi-dobra" d="M280 272C284 292 286 308 287 324M300 272C296 292 294 308 293 324"/>
 
-  <!-- cabeça: orelhas e chifres atrás do crânio -->
-  <g class="boi-orelha-perto"><path class="boi-pelo" d="M234 92C208 75 184 77 170 88C186 103 212 108 236 104Z"/><path class="boi-orelha-dentro" d="M226 95C208 87 192 87 184 91C196 99 212 101 228 100Z"/></g>
-  <g class="boi-orelha-longe"><path class="boi-pelo" d="M376 92C402 73 428 75 442 87C426 103 398 107 378 104Z"/><path class="boi-orelha-dentro" d="M384 95C402 85 420 85 430 89C418 98 400 101 386 100Z"/></g>
-  <path class="boi-chifre" d="M246 66C232 50 232 34 242 22C246 38 254 50 268 56Z M334 52C344 38 344 22 336 12C330 28 322 40 310 46Z"/>
-  <path class="boi-pelo" d="M296 46C352 46 390 88 388 144C386 190 364 220 328 232H252C226 220 216 190 218 160C222 96 248 46 296 46Z"/>
-  <path class="boi-topete" d="M276 54C270 34 282 22 296 18C292 30 296 38 304 44C306 30 318 22 332 24C322 32 320 44 324 56Z"/>
+  <!-- cabeça -->
+  <g class="boi-orelha-e"><path class="boi-pelo" d="M208 96C180 78 150 82 136 96C152 112 184 116 212 110Z"/><path class="boi-orelha-dentro" d="M202 99C182 89 162 89 152 95C166 105 186 107 204 105Z"/></g>
+  <g class="boi-orelha-d"><path class="boi-pelo" d="M 372 96 C 400 78 430 82 444 96 C 428 112 396 116 368 110 Z"/><path class="boi-orelha-dentro" d="M 378 99 C 398 89 418 89 428 95 C 414 105 394 107 376 105 Z"/></g>
+  <path class="boi-chifre" d="M240 60C224 44 224 26 234 12C238 30 248 42 262 50Z"/><path class="boi-chifre" d="M 340 60 C 356 44 356 26 346 12 C 342 30 332 42 318 50 Z"/>
+  <path class="boi-pelo" d="M290 38C352 38 386 84 384 138C382 174 364 198 340 208H240C216 198 198 174 196 138C194 84 228 38 290 38Z"/>
+  <path class="boi-topete" d="M270 46C262 28 274 14 288 10C286 22 290 30 296 36C300 24 312 16 326 18C318 26 316 36 318 48Z"/>
 
-  <!-- olhos: pálpebras descem para piscar e para fechar de satisfeito -->
-  <circle class="boi-olho" cx="258" cy="114" r="27"/>
-  <circle class="boi-olho" cx="326" cy="104" r="24"/>
-  <g class="boi-pupilas"><circle cx="249" cy="123" r="8"/><circle cx="318" cy="113" r="7"/><circle class="boi-brilho" cx="252" cy="119" r="2.4"/><circle class="boi-brilho" cx="321" cy="109" r="2.2"/></g>
-  <g clip-path="url(#boi-olho-perto)"><rect class="boi-palpebra" x="230" y="86" width="56" height="56"/></g>
-  <g clip-path="url(#boi-olho-longe)"><rect class="boi-palpebra" x="301" y="79" width="50" height="50"/></g>
-  <circle class="boi-olho-borda" cx="258" cy="114" r="27"/>
-  <circle class="boi-olho-borda" cx="326" cy="104" r="24"/>
-  <path class="boi-satisfeito" d="M240 118C250 126 266 126 276 118M310 108C318 115 334 115 342 108"/>
-  <path class="boi-sobrancelha" d="M234 80C246 71 264 71 276 77M308 70C320 62 340 62 350 70"/>
+  <!-- olhos iguais, na mesma altura; as pálpebras descem para piscar e para fechar de satisfeito -->
+  <circle class="boi-olho" cx="254" cy="112" r="28"/>
+  <circle class="boi-olho" cx="326" cy="112" r="28"/>
+  <g class="boi-pupila-e"><circle class="boi-pupila" cx="254" cy="116" r="9"/><circle class="boi-brilho" cx="257" cy="112" r="2.6"/></g>
+  <g class="boi-pupila-d"><circle class="boi-pupila" cx="326" cy="116" r="9"/><circle class="boi-brilho" cx="329" cy="112" r="2.6"/></g>
+  <g clip-path="url(#boi-olho-e)"><rect class="boi-palpebra" x="224" y="83" width="60" height="60"/></g>
+  <g clip-path="url(#boi-olho-d)"><rect class="boi-palpebra" x="296" y="83" width="60" height="60"/></g>
+  <circle class="boi-olho-borda" cx="254" cy="112" r="28"/>
+  <circle class="boi-olho-borda" cx="326" cy="112" r="28"/>
+  <path class="boi-satisfeito" d="M236 118C246 106 262 106 272 118M308 118C318 106 334 106 344 118"/>
+  <g class="boi-sobrancelhas"><path class="boi-sobrancelha" d="M228 74C240 65 258 65 270 71"/><path class="boi-sobrancelha" d="M 352 74 C 340 65 322 65 310 71"/></g>
 
-  <!-- bochecha: fica atrás do focinho e estufa para fora pela lateral do rosto -->
-  <ellipse class="boi-bochecha" cx="284" cy="200" rx="30" ry="28"/>
-  <!-- boca: interior, lanche, maxilar e focinho, nessa ordem -->
-  <path class="boi-boca-dentro" d="M152 212L276 214C270 232 250 246 214 248C184 248 160 238 152 212Z"/>
-  <ellipse class="boi-lingua" cx="206" cy="232" rx="32" ry="10"/>
-  <g class="boi-giro"><g class="boi-lanche"><g mask="url(#boi-mordidas)"><path class="b-pao" d="M112 236H208C210 248 200 256 188 256H132C120 256 110 248 112 236Z"/>
-<path class="b-carne" d="M108 223C108 217 112 214 118 214H202C208 214 212 217 212 223C212 231 208 236 202 236H118C112 236 108 231 108 223Z"/>
-<path class="b-queijo" d="M108 213H212L206 222 197 216 188 228 178 216 166 225 154 216 142 227 130 216 118 223Z"/>
-<path class="b-alface" d="M104 211Q112 203 120 210T136 210T152 210T168 210T184 210T200 210T216 211L212 215H108Z"/>
-<path class="b-pao" d="M110 210C110 180 132 164 160 164C188 164 210 180 210 210Z"/>
-<g class="b-gergelim"><ellipse cx="138" cy="186" rx="3.2" ry="1.8" transform="rotate(-20 138 186)"/><ellipse cx="154" cy="176" rx="3.2" ry="1.8" transform="rotate(10 154 176)"/><ellipse cx="172" cy="178" rx="3.2" ry="1.8" transform="rotate(-8 172 178)"/><ellipse cx="188" cy="188" rx="3.2" ry="1.8" transform="rotate(18 188 188)"/><ellipse cx="160" cy="192" rx="3.2" ry="1.8" transform="rotate(-14 160 192)"/><ellipse cx="126" cy="198" rx="3.2" ry="1.8" transform="rotate(26 126 198)"/><ellipse cx="196" cy="200" rx="3.2" ry="1.8" transform="rotate(-24 196 200)"/></g></g></g></g>
-  <g class="boi-maxilar">
-    <path class="boi-dente" d="M160 205H170V216H160ZM172 205H182V216H172ZM184 205H194V216H184Z"/>
-    <path class="boi-focinho-cor" d="M150 212L276 214C272 237 252 254 216 255C182 256 156 242 150 212Z"/>
+  <!-- bochechas atrás do focinho: estufam para os dois lados com a boca cheia -->
+  <ellipse class="boi-bochecha boi-bochecha-e" cx="212" cy="194" rx="30" ry="27"/>
+  <ellipse class="boi-bochecha boi-bochecha-d" cx="368" cy="194" rx="30" ry="27"/>
+
+  <!-- boca: o interior cresce enquanto o maxilar desce; mastigando, a boca vai de um lado ao outro -->
+  <g class="boi-boca">
+    <g class="boi-boca-dentro"><path class="boi-garganta" d="M224 212H356C354 234 330 250 290 250C250 250 226 234 224 212Z"/><ellipse class="boi-lingua" cx="290" cy="232" rx="32" ry="9"/></g>
+    <g class="boi-maxilar">
+      <path class="boi-dente" d="M268 203H279V216H268ZM280 203H289V216H280ZM291 203H300V216H291ZM301 203H312V216H301Z"/>
+      <path class="boi-focinho-cor" d="M222 212H358C356 237 330 254 290 254C250 254 224 237 222 212Z"/>
+    </g>
   </g>
-  <path class="boi-focinho-cor" d="M268 140C240 127 186 129 162 149C146 163 143 195 150 213L278 215C288 190 287 156 268 140Z"/>
-  <ellipse class="boi-narina" cx="171" cy="170" rx="7" ry="9.5" transform="rotate(-22 171 170)"/>
-  <ellipse class="boi-narina" cx="201" cy="163" rx="6" ry="8.5" transform="rotate(-8 201 163)"/>
-  <path class="boi-boca-linha" d="M150 213C190 222 240 219 278 215"/>
-  <path class="boi-lingua-fora" d="M156 214C142 213 134 222 138 231C142 239 156 237 162 226Z"/>
-  <g class="boi-migalhas"><circle cx="156" cy="226" r="4"/><circle cx="160" cy="232" r="3"/><circle cx="152" cy="230" r="3.4"/></g>
 
-  <!-- a pata: casco fendido, antebraço apoiado na mesa (gira no cotovelo junto com o lanche) -->
-  <g class="boi-giro boi-braco">
-    <path class="boi-pelo" d="M150 270C150 296 158 318 166 342H200C192 316 180 294 176 270Z"/>
-    <path class="boi-casco" d="M146 274C141 260 147 252 158 252L159 272ZM161 272L162 252C173 252 179 260 174 274Z"/>
+  <!-- o lanche, entre o maxilar e o focinho -->
+  <g transform="translate(290 296)"><g class="boi-sobe"><g class="boi-lanche"><g mask="url(#boi-mordidas)"><path class="b-pao" d="M-60 26H60C62 40 52 48 40 48H-40C-52 48 -62 40 -60 26Z"/>
+<path class="b-carne" d="M-64 13C-64 7 -60 4 -54 4H54C60 4 64 7 64 13C64 21 60 26 54 26H-54C-60 26 -64 21 -64 13Z"/>
+<path class="b-queijo" d="M-64 2H64L57 12 48 6 38 18 28 6 16 15 4 6 -8 17 -20 6 -32 15 -44 6 -54 13Z"/>
+<path class="b-alface" d="M-70 0Q-62 -8 -54 -1T-38 -1T-22 -1T-6 -1T10 -1T26 -1T42 -1T58 -1T70 0L66 4H-66Z"/>
+<path class="b-pao" d="M-62 0C-62 -28 -34 -44 0 -44C34 -44 62 -28 62 0Z"/>
+<g class="b-gergelim"><ellipse cx="-34" cy="-20" rx="3.4" ry="2" transform="rotate(-20 -34 -20)"/><ellipse cx="-14" cy="-30" rx="3.4" ry="2" transform="rotate(8 -14 -30)"/><ellipse cx="8" cy="-31" rx="3.4" ry="2" transform="rotate(-10 8 -31)"/><ellipse cx="28" cy="-24" rx="3.4" ry="2" transform="rotate(16 28 -24)"/><ellipse cx="-22" cy="-8" rx="3.4" ry="2" transform="rotate(12 -22 -8)"/><ellipse cx="2" cy="-16" rx="3.4" ry="2" transform="rotate(-6 2 -16)"/><ellipse cx="40" cy="-10" rx="3.4" ry="2" transform="rotate(-22 40 -10)"/><ellipse cx="-44" cy="-6" rx="3.4" ry="2" transform="rotate(24 -44 -6)"/><ellipse cx="18" cy="-6" rx="3.4" ry="2" transform="rotate(10 18 -6)"/></g></g></g></g></g>
+
+  <!-- focinho -->
+  <path class="boi-focinho-cor" d="M290 140C346 140 374 160 374 188C374 200 368 209 360 213H220C212 209 206 200 206 188C206 160 234 140 290 140Z"/>
+  <ellipse class="boi-narina" cx="261" cy="178" rx="8" ry="11.5" transform="rotate(-14 261 178)"/>
+  <ellipse class="boi-narina" cx="319" cy="178" rx="8" ry="11.5" transform="rotate(14 319 178)"/>
+  <path class="boi-boca-linha" d="M234 211C262 220 318 220 346 211"/>
+  <path class="boi-lingua-fora" d="M276 214C274 232 282 242 290 242C298 242 306 232 304 214Z"/>
+  <g class="boi-migalhas"><circle cx="282" cy="226" r="4"/><circle cx="298" cy="230" r="3.2"/><circle cx="290" cy="236" r="3.6"/></g>
+  <path class="boi-coracao" d="M290 40C282 28 264 30 264 44C264 56 280 64 290 74C300 64 316 56 316 44C316 30 298 28 290 40Z"/>
+
+  <!-- as patas seguram o lanche pelos lados; o antebraço continua para baixo da mesa -->
+  <g class="boi-sobe boi-patas">
+    <path class="boi-pelo" d="M202 300C196 330 188 370 180 420H222C226 372 232 334 238 300Z"/><path class="boi-pelo" d="M 378 300 C 384 330 392 370 400 420 H 358 C 354 372 348 334 342 300 Z"/>
+    <path class="boi-casco" d="M196 300C188 284 190 262 203 256C212 253 219 261 219 274V300ZM221 300V272C221 259 229 253 238 257C249 263 248 286 241 300Z"/><path class="boi-casco" d="M 384 300 C 392 284 390 262 377 256 C 368 253 361 261 361 274 V 300 Z M 359 300 V 272 C 359 259 351 253 342 257 C 331 263 332 286 339 300 Z"/>
+    <path class="boi-pelo" d="M190 296C196 304 204 300 208 306C214 300 222 306 228 300C234 306 242 302 246 296L242 316H196Z"/><path class="boi-pelo" d="M 390 296 C 384 304 376 300 372 306 C 366 300 358 306 352 300 C 346 306 338 302 334 296 L 338 316 H 384 Z"/>
   </g>
 
   <!-- mesa com toalha xadrez -->
-  <path class="boi-mesa" d="M24 336H446C450 336 452 338 452 342V378C452 386 446 392 438 392H32C24 392 18 386 18 378V342C18 338 20 336 24 336Z"/>
+  <path class="boi-mesa" d="M84 338H496C500 338 502 340 502 344V378C502 386 496 392 488 392H92C84 392 78 386 78 378V344C78 340 80 338 84 338Z"/>
 </svg>
           </div>
         </div>
@@ -568,6 +578,6 @@
     </div>
   </dialog>
 
-  <script src="js/main.js?v=7" type="module"></script>
+  <script src="js/main.js?v=8" type="module"></script>
 </body>
 </html>
